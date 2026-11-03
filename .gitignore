@@ -17,7 +17,6 @@ phase_locking_results/20261028_145607_429027/paired_differences.csv
 phase_locking_results/20261028_145607_429027/phase_locking_comparison.png
 phase_locking_results/20261028_145607_429027/quality_control.csv
 phase_locking_results/20261028_145607_429027/recording_area.csv
-phase_locking_results/20261028_145607_429027/report.txt
 phase_locking_results/20261028_145607_429027/spike_threshold_sensitivity.csv
 phase_locking_results/20261028_145607_429027/unit_phase_locking.csv
 q7_notebook_runs/gmm_6features_20261028_125435_656823/area_summary.csv
@@ -47,7 +46,6 @@ q7_notebook_runs/gmm_6features_20261028_125435_656823/mouse_area_fractions_prima
 q7_notebook_runs/gmm_6features_20261028_125435_656823/mouse_area_fractions_probability_0.8.csv
 q7_notebook_runs/gmm_6features_20261028_125435_656823/paired_comparisons.csv
 q7_notebook_runs/gmm_6features_20261028_125435_656823/quality_control.csv
-q7_notebook_runs/gmm_6features_20261028_125435_656823/report.md
 q7_notebook_runs/gmm_6features_20261028_125435_656823/sensitivity.csv
 q7_notebook_runs/gmm_6features_20261028_125435_656823/standardized_features.csv
 q7_notebook_runs/gmm_6features_20261028_125435_656823/unit_features.csv
@@ -97,7 +95,6 @@ q7_results/model_details.json
 q7_results/mouse_area_fractions.csv
 q7_results/paired_comparisons.csv
 q7_results/q7_fast_spiking.png
-q7_results/report.txt
 q7_results/sensitivity.csv
 q7_results/unit_features.csv
 q7_results_gmm_6features/area_summary.csv
@@ -127,7 +124,7 @@ q7_results_gmm_6features/mouse_area_fractions_primary.csv
 q7_results_gmm_6features/mouse_area_fractions_probability_0.8.csv
 q7_results_gmm_6features/paired_comparisons.csv
 q7_results_gmm_6features/quality_control.csv
-q7_results_gmm_6features/report.md
+
 q7_results_gmm_6features/sensitivity.csv
 q7_results_gmm_6features/standardized_features.csv
 q7_results_gmm_6features/unit_features.csv
@@ -162,8 +159,6 @@ q10_results/timescale_comparison.png
 q10_results/trial_qc.csv
 q10_results/unit_acf.csv
 q10_results/unit_qc.csv
-
-# Q11: keep source, notebook and reports; ignore generated analysis artifacts.
 __pycache__/
 /q11_results/*
 !/q11_results/report.md
