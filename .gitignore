@@ -141,3 +141,5 @@ q9_results/paired_comparisons.csv
 q9_results/provenance.json
 q9_results/spectra.csv
 q9_results/spectra.png
+__pycache__/build_q9_notebook.cpython-313.pyc
+__pycache__/q9_analysis.cpython-313.pyc
