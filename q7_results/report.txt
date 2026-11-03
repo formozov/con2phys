@@ -1,0 +1,27 @@
+Q7: putative fast-spiking interneurons
+
+Data documentation confirms 18 independent mice, three simultaneously recorded areas, 30 kHz waveforms, and waveform rows matching brain_area.npy cluster IDs. Area names are deliberately withheld.
+
+Primary definition: two-component Gaussian mixture of log trough-to-peak duration pooled across areas, with short-duration component posterior >= 0.5. Boundary: 0.3373 ms. Features use baseline subtraction (median first 20 samples) and rebound peak within 1.5 ms after the trough. Positive-dominant, edge-trough, absent-positive-rebound, and search-boundary waveforms are excluded from primary classification and denominator. QC is morphological only; no sorting quality metadata are available.
+
+            total_units  valid_waveforms
+brain_area                              
+1                   649              632
+2                   478              469
+3                   322              305
+
+ brain_area  mean_percent  CI95_lower_percent  CI95_upper_percent  n_mice  n_putative_FS  n_units  pooled_percent
+          1        7.7501              2.1558             16.0413      18             31      632          4.9051
+          2       18.8444             15.1999             23.0630      18             86      469         18.3369
+          3       25.3404             20.5137             30.6337      18             75      305         24.5902
+
+           contrast  difference_percentage_points  CI95_lower_pp  CI95_upper_pp  p_exact  p_Holm
+Area 2 minus area 1                      11.09429        2.46071       17.59514  0.01266 0.02533
+Area 3 minus area 1                      17.59035        7.87842       25.32144  0.00201 0.00602
+Area 3 minus area 2                       6.49606        0.01324       13.11339  0.07301 0.07301
+
+Estimand: percentage of valid recorded units classified as putative FS, calculated separately in each mouse and area, then averaged equally across mice. This is not anatomical cells per volume. Pooled counts are descriptive only. CI: 20,000 paired mouse bootstrap resamples with seed 42. Tests: exact two-sided paired sign flips (2^18), Holm correction over three contrasts. Bootstrap CIs are pointwise. Sign-flip inference assumes symmetric mouse-level differences under the null. Classifier is held fixed during inference, so its uncertainty is not included.
+
+Sensitivity includes widths <0.23, 0.30, 0.35, 0.40, 0.45, 0.50 ms, a stricter posterior, all mapped units as denominator (unclassifiable units conservatively counted as non-FS), narrow waveforms plus >=10 Hz, and rate-only >=10 Hz. Rate-only is exploratory and not a specific interneuron marker. Firing rates use the global observed spike span (maximum minus minimum spike time) per mouse as an approximate duration. Mouse 2 includes negative timestamps; mouse 12 has spikes beyond its LFP duration, so LFP durations are not used. These issues do not affect waveform classification. ISI and CV2 are supporting features; no unvalidated refractory exclusion is imposed. The mixture classification is exploratory; BIC comparison is in model_details.json, and two components do not prove two biological cell types.
+
+References: https://academic.oup.com/brain/article/140/9/2355/4065263 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC8491674/ . Extracellular narrow spikes support a putative classification, not confirmed inhibitory identity. Physical density and histological cell-type identity cannot be inferred from these files.

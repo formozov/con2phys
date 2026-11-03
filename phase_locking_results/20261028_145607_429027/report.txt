@@ -1,0 +1,11 @@
+Brain area 3 has the strongest observed within-area 4–10 Hz spike–LFP phase locking (mean PPC 0.035212; 16 complete recordings; at least 50 spikes per neuron). This ranks the observed recording means; it does not establish a statistically distinct population winner. 2 recordings were excluded by QC. See paired differences, threshold sensitivity and timing exclusions before interpretation.
+
+ brain_area  mean_PPC  CI95_low  CI95_high  n_recordings
+          1  0.000654  0.000202   0.001342            16
+          2  0.002497  0.001583   0.003636            16
+          3  0.035212  0.021135   0.053284            16
+
+           contrast  difference  CI95_low  CI95_high
+Area 2 minus area 1    0.001843  0.000897   0.002995
+Area 3 minus area 1    0.034558  0.020637   0.052397
+Area 3 minus area 2    0.032715  0.018404   0.050901
