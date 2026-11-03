@@ -165,3 +165,5 @@ __pycache__/
 !/q11_results/additional_methods/
 /q11_results/additional_methods/*
 !/q11_results/additional_methods/report.md
+/q12_results/*
+!/q12_results/report.md
