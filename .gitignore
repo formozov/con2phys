@@ -131,3 +131,13 @@ q7_results_gmm_6features/report.md
 q7_results_gmm_6features/sensitivity.csv
 q7_results_gmm_6features/standardized_features.csv
 q7_results_gmm_6features/unit_features.csv
+q9_results/activity_per_mouse.csv
+q9_results/area_summary.csv
+q9_results/channel_qc.csv
+q9_results/comparison.png
+q9_results/fit_example.png
+q9_results/lfp_per_mouse.csv
+q9_results/paired_comparisons.csv
+q9_results/provenance.json
+q9_results/spectra.csv
+q9_results/spectra.png
