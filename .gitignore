@@ -162,3 +162,11 @@ q10_results/timescale_comparison.png
 q10_results/trial_qc.csv
 q10_results/unit_acf.csv
 q10_results/unit_qc.csv
+
+# Q11: keep source, notebook and reports; ignore generated analysis artifacts.
+__pycache__/
+/q11_results/*
+!/q11_results/report.md
+!/q11_results/additional_methods/
+/q11_results/additional_methods/*
+!/q11_results/additional_methods/report.md
