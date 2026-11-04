@@ -17,7 +17,9 @@ def records(frame):
 def build():
     DIST.mkdir(parents=True, exist_ok=True)
     tables = {name: pd.read_csv(OUT/(name+'.csv'), dtype={'n_setting':str})
-              for name in ['area_summary','paired_comparisons','per_mouse','recording_qc','bin_qc']}
+              for name in ['area_summary','paired_comparisons','per_mouse','recording_qc','bin_qc',
+                           'population_curves','population_curve_summary','model_curves','model_per_mouse',
+                           'model_area_summary','model_paired_comparisons','model_validation_summary','model_moments']}
     spectra = pd.read_csv(OUT/'eigenspectra.csv').groupby(['mouse','area','pc'], as_index=False).fraction.mean()
     qc = pd.read_csv(OUT/'trial_qc.csv')
     intervals = qc.loc[qc.primary_keep]
@@ -36,7 +38,7 @@ def build():
     for path in OUT.iterdir():
         if path.suffix in ['.csv','.json','.md','.png']:
             shutil.copy2(path, downloads/path.name)
-    for name in ['Q13.ipynb','q13_analysis.py','test_q13_analysis.py','build_q13_notebook.py','build_q13_site.py']:
+    for name in ['Q13.ipynb','q13_analysis.py','q13_population.py','test_q13_analysis.py','build_q13_notebook.py','build_q13_site.py']:
         if (ROOT/name).exists():
             shutil.copy2(ROOT/name, downloads/name)
     print(DIST/'index.html')

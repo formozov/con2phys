@@ -92,6 +92,30 @@ def main():
             evaluate("document.getElementById('segment').value='full'; sync('segment');")
             for href in evaluate("[...document.querySelectorAll('a[download]')].map(a=>a.getAttribute('href'))"):
                 assert (ROOT/'q13_site/dist'/href).is_file(), href
+            assert evaluate("document.getElementById('populationChart').data.length") == 19
+            for mode in ['matched','curves','model','validation']:
+                evaluate(f"document.getElementById('populationMode').value='{mode}'; renderPopulation();")
+                assert evaluate("document.getElementById('populationChart').data.length") >= 3
+                assert evaluate("document.getElementById('populationChart').data.every(t=>t.x.length>0)")
+                print('Population plot passed:', mode)
+            evaluate("document.getElementById('populationMode').value='curves'; document.getElementById('populationMouse').value='9'; renderPopulation();")
+            assert evaluate("document.getElementById('populationChart').data.filter(t=>t.name.includes('observed')).map(t=>Math.max(...t.x))") == [52,32,49]
+            evaluate("document.getElementById('populationMouse').value='all_18'; renderPopulation();")
+            assert evaluate("document.getElementById('populationChart').data.every(t=>Math.max(...t.x)===5)")
+            assert 'No pooled estimate' in evaluate("document.getElementById('populationStats').textContent")
+            evaluate("document.getElementById('populationReference').value='5'; renderPopulation();")
+            assert evaluate("document.querySelectorAll('#populationStats tbody tr').length") == 3
+            evaluate("document.getElementById('populationMouse').value='eligible'; renderPopulation();")
+            assert evaluate("document.getElementById('populationChart').data.every(t=>Math.max(...t.x)>5)")
+            evaluate("document.getElementById('populationMode').value='model'; document.getElementById('populationReference').value='20'; renderPopulation();")
+            assert evaluate("document.querySelectorAll('#populationStats tbody tr').length") == 3
+            for width in [10,50,100,20]:
+                evaluate(f"document.getElementById('populationBin').value='{width}'; renderPopulation();")
+                assert evaluate("document.getElementById('populationChart').data.length") == 19
+            evaluate("document.getElementById('population').scrollIntoView()")
+            screenshot = call('Page.captureScreenshot', dict(format='png'))
+            (ROOT/'q13_results/webpage_populations.png').write_bytes(base64.b64decode(screenshot['data']))
+            evaluate('window.scrollTo(0,0)')
             screenshot = call('Page.captureScreenshot', dict(format='png'))
             (ROOT/'q13_results/webpage_desktop.png').write_bytes(base64.b64decode(screenshot['data']))
             call('Emulation.setDeviceMetricsOverride', dict(width=390, height=844, deviceScaleFactor=1, mobile=True))

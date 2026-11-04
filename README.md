@@ -16,6 +16,13 @@ Open `q13_site/dist/index.html` for the offline interactive plot explorer.
 Generated tables, figures and webpage assets are excluded from Git; the notebook,
 analysis code, webpage template, builders and report are retained.
 
+The larger-population extension in `q13_population.py` adds matching to each
+mouse's minimum area count, PR(N) curves through all recorded neurons, and
+all-neuron covariance-moment estimates at reference sizes 5/10/20/30. Model
+extrapolations and disjoint-neuron validation errors are explicitly reported.
+All four bin widths are retained. The five-neuron analysis remains the original
+primary comparison; the extensions are exploratory.
+
 Scientific checks: `python -m unittest test_q13_analysis.py`. Optional browser
 checks: `python test_q13_site.py` (local Chrome and `websocket-client` required).
 The analysis requires NumPy, pandas, SciPy, Matplotlib and threadpoolctl; notebook

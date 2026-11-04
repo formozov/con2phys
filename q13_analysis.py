@@ -282,6 +282,9 @@ def main(data=DATA, out=OUT):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     scores, subsets, qc_all, recs, bins_qc, units_qc, spectra, manifest = [], [], [], [], [], [], [], []
+    population_records = [[], [], [], [], []]
+    covariance_cache = {}
+    from q13_population import analyze_population, finish_population
     with threadpool_limits(limits=1):
         for folder in discover(data):
             mouse = int(folder.name)
@@ -320,6 +323,16 @@ def main(data=DATA, out=OUT):
                     dropped_tail_s=tails.sum(), mean_tail_ms=tails.mean()*1000,
                     median_bins_per_trial=float(np.median(np.bincount(ti)))))
                 covs = {'counts_trial_weighted': covariance(x, ti)}
+                if segment == 'full':
+                    for a in AREAS:
+                        ix_area = np.flatnonzero(areas == a)
+                        c_area = covs['counts_trial_weighted'][np.ix_(ix_area,ix_area)]
+                        key = f'mouse_{mouse}_area_{a}_bin_{int(width*1000)}'
+                        covariance_cache[key] = c_area
+                        covariance_cache[key+'_ids'] = ids[ix_area]
+                        additions = analyze_population(c_area, ids[ix_area], mouse, a, int(width*1000),SEED,REPEATS)
+                        for bucket,values in zip(population_records,additions):
+                            bucket.extend(values if isinstance(values,list) else [values])
                 if segment == 'full' and width == .02:
                     base = covs['counts_trial_weighted']
                     scale = np.sqrt(np.diag(base))
@@ -338,7 +351,7 @@ def main(data=DATA, out=OUT):
                             mean_count=float(x[:, k].mean()), variance=float(base[k,k]),
                             zero_variance=bool(base[k,k] == 0)))
                 for variant, cov in covs.items():
-                    settings = ['3','5','10','20','within_mouse_min','all'] if variant == 'counts_trial_weighted' and segment == 'full' and width == .02 else ['5']
+                    settings = (['3','5','10','20','within_mouse_min','all'] if width == .02 else ['5','within_mouse_min']) if variant == 'counts_trial_weighted' and segment == 'full' else ['5']
                     for setting in settings:
                         for a in AREAS:
                             if (setting,a) not in chosen:
@@ -371,12 +384,16 @@ def main(data=DATA, out=OUT):
         frame.to_csv(out/(name+'.csv'), index=False)
     make_plots(per_mouse, summary, qc, spectra, out)
     answer = write_report(summary, paired, recs, qc, out)
+    np.savez_compressed(out/'population_covariances.npz', **covariance_cache)
+    frames.update(finish_population(population_records,out,summary,per_mouse,SEED))
     config = dict(seed=SEED, subset_repeats=REPEATS, bootstrap_samples=10000, data=str(data),
         primary=dict(neurons=5, bin_ms=20, segment='[stim_start,outcome)', weighting='equal trial'),
         bin_widths_ms=[10,20,50,100], neuron_grid=[3,5,10,20], max_phase_s=30, min_interval_s=.1,
         software=dict(python=platform.python_version(),numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__),
         source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), elapsed_s=time.perf_counter()-start,
-        answer=answer)
+        population_extension=dict(curve_grid='every integer N from 3 to recorded area count',
+            reference_sizes=[5,10,20,30],validation_splits=100,model='finite-population covariance moments',
+            model_source_sha256=hashlib.sha256((ROOT/'q13_population.py').read_bytes()).hexdigest()),answer=answer)
     (out/'configuration.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
     print(answer, flush=True)
     return frames
