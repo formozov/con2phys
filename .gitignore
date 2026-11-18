@@ -172,3 +172,9 @@ __pycache__/
 !/q13_results/report.md
 /q13_site/
 /debug.log
+
+/q14_results/*
+!/q14_results/report.md
+
+/q15_results/*
+!/q15_results/report.md

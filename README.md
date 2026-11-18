@@ -1,5 +1,14 @@
 # con2phys
 
+Q15 compares **LFP temporal complexity during `[stim_start, trial_end)`**.
+Open [Q15.ipynb](Q15.ipynb) and run all cells; all implementation and scientific
+checks are included in the notebook. It computes multiscale sample entropy,
+LZ78, equal-duration and surrogate controls, and paired mouse-level comparisons.
+Settings, channel sampling, exact duplicate-input exclusions, and interpretation
+limits are documented in the notebook. Outputs and resumable per-mouse checkpoints
+go to `q15_results/`; the computed answer is in [its report](q15_results/report.md).
+The notebook requires NumPy, pandas, SciPy, Numba, Matplotlib and IPython.
+
 Q13 compares neural dimensionality across the three recorded brain areas during
 `[stim_start, outcome)`. Start with [Q13.ipynb](Q13.ipynb) for the executed analysis
 and [the report](q13_results/report.md) for methods, estimates and limitations.
@@ -15,6 +24,15 @@ python build_q13_notebook.py
 Open `q13_site/dist/index.html` for the offline interactive plot explorer.
 Generated tables, figures and webpage assets are excluded from Git; the notebook,
 analysis code, webpage template, builders and report are retained.
+
+Q14 compares **within-area modularity over the entire recording** using STTC
+half-windows of 5/10/20/50/100 ms. Open [Q14.ipynb](Q14.ipynb) for the executable
+implementation, estimates, paired mouse-level tests, neuron-count/density
+controls, and the intertrial-only sensitivity. Raw inputs, Q4 and Q13 are unchanged.
+Tables, STTC matrices, figures and provenance are written to `q14_results/`.
+Q14 additionally requires NetworkX. Run `python -m unittest test_q14_analysis.py`
+for scientific checks, or `python build_q14_notebook.py --execute` to regenerate
+and execute the notebook using the current Python environment.
 
 The larger-population extension in `q13_population.py` adds matching to each
 mouse's minimum area count, PR(N) curves through all recorded neurons, and
