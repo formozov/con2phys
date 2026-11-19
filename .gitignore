@@ -178,3 +178,6 @@ __pycache__/
 
 /q15_results/*
 !/q15_results/report.md
+
+/q6_results/*
+!/q6_results/report.md

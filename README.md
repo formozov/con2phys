@@ -1,5 +1,15 @@
 # con2phys
 
+Q6 extends directed functional connectivity to all animals and all complete
+60-second epochs. Open [Q6.ipynb](Q6.ipynb), also available through
+[directional_connectivity.ipynb](directional_connectivity.ipynb). It includes
+LFP, pooled-spike and mixed conditional Granger models, diagnostic coverage,
+duplicate-input controls and paired mouse-level comparisons. Results and resumable
+checkpoints go to `q6_results/`; read [the report](q6_results/report.md) before
+interpreting a directional ranking. Run `python -m unittest test_q6_analysis.py`
+for scientific checks. Requires statsmodels and threadpoolctl in addition to the
+NumPy/pandas/SciPy/Matplotlib stack. `Q6_phase_locking.ipynb` is questionnaire Q8.
+
 Q15 compares **LFP temporal complexity during `[stim_start, trial_end)`**.
 Open [Q15.ipynb](Q15.ipynb) and run all cells; all implementation and scientific
 checks are included in the notebook. It computes multiscale sample entropy,

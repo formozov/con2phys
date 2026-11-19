@@ -1,0 +1,9 @@
+{
+  "input": "q7_results/unit_features.csv",
+  "input_sha256": "f3edaaee2dd9abaa690e2118529c478c41d189b46d5bd56c74a55b302171ef8f",
+  "Q1_max_mean_difference_Hz": 4.858181865685651e-07,
+  "bootstrap_replicates": 200000,
+  "seed": 42,
+  "numpy_version": "2.3.5",
+  "pandas_version": "2.3.3"
+}
