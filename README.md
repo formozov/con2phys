@@ -1,5 +1,14 @@
 # con2phys
 
+Q4 compares within-area mean spike time tiling coefficients at a +/-100 ms
+half-window. Open [Q4.ipynb](Q4.ipynb) for paired animal-level BCa bootstrap
+intervals, null-centered bootstrap-t tests and Holm correction across the three
+area contrasts. Each animal receives equal weight; neuron pairs are not
+independent replicates. Statistical tables, cohort details, a figure and provenance
+are saved to `q4_results/`. All statistical functions are in the notebook; run
+`python -m unittest test_q4_statistics.py` for scientific checks. Requires
+NumPy, pandas, SciPy, statsmodels, Matplotlib and seaborn.
+
 Q6 extends directed functional connectivity to all animals and all complete
 60-second epochs. Open [Q6.ipynb](Q6.ipynb), also available through
 [directional_connectivity.ipynb](directional_connectivity.ipynb). It includes

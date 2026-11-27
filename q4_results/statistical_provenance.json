@@ -1,0 +1,42 @@
+{
+  "input": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\output\\full_dataset.pkl",
+  "half_window_seconds": 0.1,
+  "observation_bounds": "first to last observed spike in each recording, across all areas",
+  "animal_summary": "arithmetic mean over unique off-diagonal within-area neuron pairs",
+  "inference_unit": "independent animal (num_rec); equal animal weights",
+  "n_animals": 18,
+  "included_animals": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "n_resamples": 50000,
+  "seed": 4,
+  "holm_alpha": 0.05,
+  "ci": "marginal two-sided 95% paired animal BCa bootstrap",
+  "test": "two-sided null-centered paired bootstrap-t; Holm across three contrasts",
+  "statistics_implementation": "paired_bootstrap_t and paired_sttc_bootstrap defined directly in Q4.ipynb",
+  "animal_summary_csv_sha256": "e888770272cda23cc98f605e860aa829e3f8489e8cdcca138e0dd2a508352ffb",
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "statsmodels": "0.14.5"
+  }
+}
