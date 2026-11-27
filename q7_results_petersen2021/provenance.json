@@ -1,0 +1,213 @@
+{
+  "settings": {
+    "version": "petersen2021-python-v1",
+    "fs": 30000.0,
+    "trough_to_peak_ms": 0.45,
+    "tau_rise_ms": 6.0,
+    "bin_ms": 0.5,
+    "max_lag_ms": 50.0,
+    "max_nfev": 1500,
+    "workers": 4,
+    "bootstrap_repeats": 20000,
+    "seed": 7
+  },
+  "inputs": [
+    {
+      "mouse": 1,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\1\\1",
+      "sha256": {
+        "waveforms.npy": "548836265dbb335ac67f266a5f0449ba856e6b29914d21e4413d9ab944ef2ba7",
+        "brain_area.npy": "3e901a5386f3ab10ba12da994521afd43624125ff22635c5ba8dbbd32f161a40",
+        "spikes.npy": "c748856f603ce0c3575f50e7139edff8e7f15bab5999fca03e3d6fbc70b876cc",
+        "clusters.npy": "3b6924509b53a52b6f22e7b56fd3cae82ae8ab1f3fad2141e044c3c36d116ae3"
+      }
+    },
+    {
+      "mouse": 2,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\2\\2",
+      "sha256": {
+        "waveforms.npy": "b5223fa90f55c23ef5f54b99b4bbc40dfa951778ca0055d1c8a4ed3b100561b5",
+        "brain_area.npy": "8096aafe5527248787dbcfd912e0b4702db72d0960d65f3d993b7804219a102a",
+        "spikes.npy": "f33309a3ca280262a654b11f7e41c740cba516a50b00758053906ff31ce13e96",
+        "clusters.npy": "6789cf41cf38a6eab1de10b51f03dcd988a00f64faa01e4baad9ac9fb2787bef"
+      }
+    },
+    {
+      "mouse": 3,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\3\\3",
+      "sha256": {
+        "waveforms.npy": "9a136d650f0c067d3dc37b06f9d4bc2f1d58d8ee14765ef05ea5712a518d8bac",
+        "brain_area.npy": "9cbf09c72ae46b7b3e1c4499d51ccedaed02527b29d9bf1e229ac42ed3cb7b77",
+        "spikes.npy": "c6cb04a26ad78832fa093ab2e43f145271cfa660f402d5fa3dce1bba436e0333",
+        "clusters.npy": "5a7d706008ff37c2927b83a8314aa0257d8c96f5625e8894f05e19e5f31630ff"
+      }
+    },
+    {
+      "mouse": 4,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\4\\4",
+      "sha256": {
+        "waveforms.npy": "6aa6b3d615b4e7070d86fee5090bca2d81ae76a12d879a81b2747a0e10f6389e",
+        "brain_area.npy": "f2fed88cb1e98b6eedf07d15aab992374b75256db9c3619769009d65393ee2c9",
+        "spikes.npy": "256b473d694f3bfd2eb9b0ffa89ed2275f6de8c79f10156991fa37a5bd1d4edc",
+        "clusters.npy": "c30f386d9199b7c07fceeece49e2aae3ba55c1aa15164bf1bd16f7f774af0463"
+      }
+    },
+    {
+      "mouse": 5,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\5\\5",
+      "sha256": {
+        "waveforms.npy": "1b388780af537a33fadf005616ed08250a10e8ae4b8225c527a9d02962933679",
+        "brain_area.npy": "fe98ab64a1b8f58809da673122f3c3b9287e6f716a5a7f55104b53b12dac973d",
+        "spikes.npy": "443e4b5dc07b1a529aa4cca69b00feba1b3b33e738fdadb7d0b338c06a88fa01",
+        "clusters.npy": "fd4aad813308a0b556c91daa9e237f77e34f0228ba6ba8df55862b5b4bb9c9f2"
+      }
+    },
+    {
+      "mouse": 6,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\6\\6",
+      "sha256": {
+        "waveforms.npy": "626e2d95359324c4579f6a18008bdd76f33853b5945cdd06c63544b7765fb349",
+        "brain_area.npy": "bac98393fa6a954c51e49a3e60b69d3b838b065f2114af0ebb105552d7bb6de5",
+        "spikes.npy": "20d5cc22fa9be2506df39c103ebb77df1b3976b92487f913d49ce204248d00c7",
+        "clusters.npy": "f7668342a1fa48fa496abf89b8b789a53ecd4a894f6aee8bfcbb998b2b9d0229"
+      }
+    },
+    {
+      "mouse": 7,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\7\\7",
+      "sha256": {
+        "waveforms.npy": "63e6c77b0cb80d50f62a4688e5762227cdcbbf92146907abfbd12dabb1d988c3",
+        "brain_area.npy": "8b09e1b5d52a14b38d0d05d069bb0f96c02ed5e3e6a6db599a3880f6758340d7",
+        "spikes.npy": "d1e56a25eaae72968d765f3e47769161d1dd1a594036f0a6aa9bf6e883c5e942",
+        "clusters.npy": "29689f9f3913bef6f98914abacad7002118105d5eb6b813daa58bd47c87d15e4"
+      }
+    },
+    {
+      "mouse": 8,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\8\\8",
+      "sha256": {
+        "waveforms.npy": "0e8f01865f0c205f64dbb27474d1f46a42894efa6a24ffd2d25bc839f8b365b4",
+        "brain_area.npy": "8a5791f7ba7a2e818965cb469a21dc859e73b1ea70368410ddf950ca0ecef3cc",
+        "spikes.npy": "e11df0a34e5e2250bd90823f80b121ca3282b26895a42f8dc5f6ec0bf75bb7ff",
+        "clusters.npy": "ea8716a45818f6004b1b4e3364487f230c83d296dce42455b12850e6b7702a41"
+      }
+    },
+    {
+      "mouse": 9,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\9\\9",
+      "sha256": {
+        "waveforms.npy": "67b77b28be2f2dc95522ed36efa1b47ac069abfab3ea47f4622cd7f29830323f",
+        "brain_area.npy": "9fcfc8ffec41b30f0f7cea6b708a104bb244c8e536c6d6b7879f8db8700b6a56",
+        "spikes.npy": "bd5a557d5fc1b2e8f4eab851dd919c10beecb193ba85b0727a41d2c34ae90263",
+        "clusters.npy": "0be5692eeaf785246f19c633a1eba7d0badd30dc9449cba3d6eacafc81cc3acc"
+      }
+    },
+    {
+      "mouse": 10,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\10\\10",
+      "sha256": {
+        "waveforms.npy": "a1c30383abce80ce7371c25668547ab8294af959ef255e2fb48236509ac8c564",
+        "brain_area.npy": "b3a7d50f2cb9d833a35c52eff86774dfedb6dae8795475e6f60701ed533440db",
+        "spikes.npy": "31f50724beb01c866a8f4315332b4c5d4a5b9c09197fa1551c8ab590ccb00765",
+        "clusters.npy": "9c90029334041820d3d76df8ccd7d06c718def079b3893311ae83a0122cbf4bf"
+      }
+    },
+    {
+      "mouse": 11,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\11\\11",
+      "sha256": {
+        "waveforms.npy": "81fbd4c9b9a24d838086910b86e4fb808227b1f631ce2c705f043917b417610b",
+        "brain_area.npy": "6787d01c7f9fd855c1702fa545f4dc6452f6a9bb10385d038a81334a5b3c709c",
+        "spikes.npy": "cf3bb42baf20c7b729854fb6134795bbcf9fdb4ea8e902f0f3301d4590008777",
+        "clusters.npy": "5c37f2f4fa1005dcbd0465a242eda38e071980340dc0d01165eb371332d0a592"
+      }
+    },
+    {
+      "mouse": 12,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\12\\12",
+      "sha256": {
+        "waveforms.npy": "94e8f628ad679ca4895ad10683b1ed3e06535173a4f690b171f7707d6428e92c",
+        "brain_area.npy": "93107b6ba5bf3e7d19f206dc9498ba845258b09f5c61a6ce6918d0e8314aef43",
+        "spikes.npy": "ec2ceb0e6b484a96f651d5a7e6db9d898aa4a8a6453a7c79551f18eec41837cd",
+        "clusters.npy": "9953bd854812bfe3b4996cdb1605f32d4eec9feb335150997507eac481b3ecfc"
+      }
+    },
+    {
+      "mouse": 13,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\13\\13",
+      "sha256": {
+        "waveforms.npy": "179561a438fefe3195bf074ad75412bf34e07f108ea7f56f26d84a47deba35fb",
+        "brain_area.npy": "c02350c13e87573461d0e8331c0b0329db4cc07646b3c89702ee222622dfd712",
+        "spikes.npy": "0b37ccca3649587c7980044bd0d2c14a538c6000ea885a9ca6c885c42c73451c",
+        "clusters.npy": "2cd6bc3027749ee9db579634764b9af87dea9a9cde776506c71126d9843bc88e"
+      }
+    },
+    {
+      "mouse": 14,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\14\\14",
+      "sha256": {
+        "waveforms.npy": "778689bce3095f732932c8ac6b4850233dc91f0bc8c2a0ea5347e5810f893110",
+        "brain_area.npy": "05111bd76d2b29e4f37267dd953c9e46e9f1cc173a1ec92ec4bcdb7d465528e1",
+        "spikes.npy": "0a0fe5344812e42c1f57ea331946743d8d3dd6a806e4154675058210efdde542",
+        "clusters.npy": "ef45cb1cc1d920ba006f4d465c05333d37f66069896d9bfd5eb1bd89860d1913"
+      }
+    },
+    {
+      "mouse": 15,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\15\\15",
+      "sha256": {
+        "waveforms.npy": "67393eff49ebafb0019b016c452439e578e42928680591af21501c483fd37301",
+        "brain_area.npy": "7b4d0f3641798b6b322d7aa02f9c5400ba42c42f604e810d845b4613d6b256fa",
+        "spikes.npy": "aadd7575c5ddf13f809932e1307b09f3ca884683ca8c1c051d51f238e99de7a4",
+        "clusters.npy": "74c8cc3fa1ae4468b5af30ed9f0731ac080cab83f0e28a6691d6e0754044a027"
+      }
+    },
+    {
+      "mouse": 16,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\16\\16",
+      "sha256": {
+        "waveforms.npy": "ce0741adf19bc35c997453d9a4a997ce2242b23e0c3a4226bc91186b74e1c951",
+        "brain_area.npy": "8ea8be8fa68c696bf691b7d884c7d6ad4373f6e6f207bea1b121f1e8a281548b",
+        "spikes.npy": "1d95b7988e66e205233deb19790af15dbecdf358cbe7741558d30bcca303e048",
+        "clusters.npy": "4e3b1431449330aef1cfe81e1fc96345452fcaa56c6473e38e5668f02586c261"
+      }
+    },
+    {
+      "mouse": 17,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\17\\17",
+      "sha256": {
+        "waveforms.npy": "639c20634ad264ad7a8738e9e9a7f9710ea39488a3130288071c9e28c69de517",
+        "brain_area.npy": "f5639a17a6babf27ff5feb5fe38316d4e15c8e664314fd42d56818a78c66119b",
+        "spikes.npy": "80909aac23f02abd61ab7884edf986107857d87dc2944371fcf179be10a6a555",
+        "clusters.npy": "d302b15244052d8edb2be7e6d6b93c1d525d80cc65c5e5446e201afd7467254b"
+      }
+    },
+    {
+      "mouse": 18,
+      "folder": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\18\\18",
+      "sha256": {
+        "waveforms.npy": "e9e67e353fcb871cabf410f058f6513c3aea4132daa04dca4701c2ab6b39843a",
+        "brain_area.npy": "00c138928a58bb59ec3d018912f9bec98fc3dc32151b4897ee622c27ca9be4c1",
+        "spikes.npy": "4312029e8c46e11bae971dc7eed2cfbf6b9dcace0d6d4d29494e3dd5a85ebc20",
+        "clusters.npy": "576488361dac64c0c0f879eaa11bf53738f18387b85fafab45ba7bd485fe2493"
+      }
+    }
+  ],
+  "versions": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.6"
+  },
+  "references": {
+    "paper": "https://doi.org/10.1016/j.neuron.2021.09.002",
+    "fit": "https://github.com/petersenpeter/CellExplorer/blob/main/calc_CellMetrics/fit_ACG.m",
+    "waveform": "https://github.com/petersenpeter/CellExplorer/blob/main/calc_CellMetrics/calc_waveform_metrics.m",
+    "classification": "https://github.com/petersenpeter/CellExplorer/blob/main/+celltype_classification/standard.m"
+  },
+  "source_checked": "2026-11-27",
+  "optimizer": "scipy.optimize.least_squares; original starting point and bounds; analytic Jacobian",
+  "adaptation": "No waveform time-zero metadata; dominant-extremum orientation and full-tail rebound search. True elapsed TTP; no MATLAB indexing offsets. Failed wide-waveform fits remain unclassified.",
+  "implementation_sha256": "821ec298807bd597fb0e85fddf90d0b2e142e2d55d65d3757fbeba4b10347e01"
+}

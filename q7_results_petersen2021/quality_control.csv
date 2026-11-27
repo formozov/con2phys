@@ -1,0 +1,4 @@
+brain_area,total_units,valid_waveforms,polarity_flipped,successful_acg_fits,classified,fit_warnings,initialization_disagreements
+1,649,649,17,599,609,353,65
+2,478,478,9,458,464,306,31
+3,322,322,17,303,306,140,19
