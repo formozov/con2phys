@@ -1,0 +1,75 @@
+{
+  "detection": {
+    "dataset": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset",
+    "fs": 500.0,
+    "band": [
+      100.0,
+      225.0
+    ],
+    "sg_window_ms": 15.0,
+    "lower_sd": 2.0,
+    "selected_upper_sd": 10.0,
+    "thresholds": [
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      10.0
+    ],
+    "merge_gap_ms": 15.0,
+    "group_size": 10,
+    "threshold_convention": "multiplier * sample envelope SD; no mean subtraction; strict >",
+    "counting_unit": "one detection per averaged channel group; no cross-channel deduplication",
+    "channel_indices": "zero-based; raw_channel_stop and stop_sample are exclusive",
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "detector_sha256": "c7a701cbf979145cfc03c33c0f84fc0bdf6696cbbae6c67827f736b0e3b1a27f",
+    "requalified_from_upper_sd": 5.0,
+    "recount_source": "saved unmerged candidates; raw LFPs were not reprocessed"
+  },
+  "recording": "15",
+  "requested_threshold": 10.0,
+  "selection": "every saved merged detection; no cross-channel deduplication",
+  "window_s": 1.0,
+  "low_filter": "order-4 Butterworth low-pass <55 Hz",
+  "high_filter": {
+    "type": "order-2 Butterworth band-pass",
+    "band_hz": [
+      100.0,
+      225.0
+    ]
+  },
+  "filtering": "forward-backward on full group averages before cropping",
+  "raw_panel": "unfiltered source channels and their arithmetic group average",
+  "annotation": "green = detection interval; dashed line = envelope peak",
+  "index_convention": "CSV indices zero-based, stops exclusive; image labels one-based",
+  "quadratic_difference": {
+    "per_sample": "Q(t) = sum_i (raw_i(t) - mean_channels(raw(t)))^2",
+    "event_sum": "sum of Q(t) over [start_sample, stop_sample)",
+    "input": "original unfiltered channels in the detected channel group",
+    "units": "squared input-amplitude units",
+    "normalization": "none; summed across channels and samples, without multiplying by 1/fs",
+    "y_limits": [
+      0.0,
+      1e-07
+    ]
+  },
+  "trial_timeline": {
+    "rows": [
+      "Trial",
+      "Pre-stimulus",
+      "Stimulus -> outcome",
+      "Outcome -> trial end",
+      "Candidate"
+    ],
+    "source": "trial_data.csv in the recording input folder",
+    "intervals": "trial_start->trial_end; trial_start->stim_start; stim_start->outcome; outcome->trial_end",
+    "markers": "triangles at recorded stim_start and outcome timestamps when visible",
+    "durations": "actual stimulus and outcome-delivery durations are not supplied",
+    "alignment": "same zero-origin seconds as LFP; shared x-axis relative to candidate envelope peak"
+  },
+  "n_images": 1346,
+  "workers": 8
+}

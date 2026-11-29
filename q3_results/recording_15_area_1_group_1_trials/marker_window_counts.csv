@@ -1,0 +1,5 @@
+marker,window_s,before_count,after_count,n_trials
+trial_start,0.5,4,10,458
+stim_start,0.5,17,115,458
+outcome,0.5,17,131,458
+trial_end,0.5,8,5,458

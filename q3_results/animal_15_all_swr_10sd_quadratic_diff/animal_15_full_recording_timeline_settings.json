@@ -1,0 +1,46 @@
+{
+  "recording": "15",
+  "duration_s": 3934.984,
+  "duration_min": 65.58306666666667,
+  "n_trials": 458,
+  "n_candidates": 1346,
+  "threshold_sd": 10.0,
+  "n_groups": 9,
+  "n_rows": 14,
+  "group_counts": {
+    "area_1_group_1": 246,
+    "area_2_group_1": 184,
+    "area_2_group_2": 187,
+    "area_2_group_3": 189,
+    "area_2_group_4": 203,
+    "area_3_group_1": 41,
+    "area_3_group_2": 63,
+    "area_3_group_3": 124,
+    "area_3_group_4": 109
+  },
+  "chunk_minutes": 10.0,
+  "save_full": false,
+  "x_axis_bottom": "minutes from recording start",
+  "x_axis_top": "seconds from recording start",
+  "trial_phase_rows": [
+    "Trial",
+    "Pre-stimulus",
+    "Stimulus -> outcome",
+    "Outcome -> trial end",
+    "Trial end (timestamp)"
+  ],
+  "source_trial_csv": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\15\\15\\trial_data.csv",
+  "source_candidates": "C:\\Users\\Admin\\Documents\\GitHub\\con2phys\\q3_results\\all_swr_events.csv",
+  "trial_timing": "same zero-origin clock as Q3; no inferred offsets",
+  "point_markers": "trial ends and candidate envelope peaks; no duration assigned to trial-end timestamps",
+  "outcome_phase": "recorded outcome timestamp to trial_end; not measured outcome-delivery duration",
+  "saved_stems": [
+    "q3_results\\animal_15_all_swr_10sd_quadratic_diff\\animal_15_timeline_0m_to_10m",
+    "q3_results\\animal_15_all_swr_10sd_quadratic_diff\\animal_15_timeline_10m_to_20m",
+    "q3_results\\animal_15_all_swr_10sd_quadratic_diff\\animal_15_timeline_20m_to_30m",
+    "q3_results\\animal_15_all_swr_10sd_quadratic_diff\\animal_15_timeline_30m_to_40m",
+    "q3_results\\animal_15_all_swr_10sd_quadratic_diff\\animal_15_timeline_40m_to_50m",
+    "q3_results\\animal_15_all_swr_10sd_quadratic_diff\\animal_15_timeline_50m_to_60m",
+    "q3_results\\animal_15_all_swr_10sd_quadratic_diff\\animal_15_timeline_60m_to_65p58m"
+  ]
+}

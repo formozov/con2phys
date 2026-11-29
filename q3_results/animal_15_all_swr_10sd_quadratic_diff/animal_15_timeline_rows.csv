@@ -1,0 +1,15 @@
+row,kind,n_intervals,start_column,stop_column,total_interval_s,brain_area,zero_based_group,raw_channel_start,raw_channel_stop
+Trial,trial interval,458,trial_start,trial_end,3391.554202530001,,,,
+Pre-stimulus,trial interval,458,trial_start,stim_start,645.3396487900002,,,,
+Stimulus -> outcome,trial interval,458,stim_start,outcome,2090.74710721,,,,
+Outcome -> trial end,trial interval,458,outcome,trial_end,655.4674465300005,,,,
+Trial end (timestamp),instantaneous timestamp,458,trial_end,trial_end,0.0,,,,
+Area 1 / group 1 (raw 1-10) | n=246,merged candidate interval,246,,,11.42199999999498,1.0,0.0,0.0,10.0
+Area 2 / group 1 (raw 1-10) | n=184,merged candidate interval,184,,,8.686000000001343,2.0,0.0,0.0,10.0
+Area 2 / group 2 (raw 11-20) | n=187,merged candidate interval,187,,,8.506000000002096,2.0,1.0,10.0,20.0
+Area 2 / group 3 (raw 21-30) | n=189,merged candidate interval,189,,,8.856000000001785,2.0,2.0,20.0,30.0
+Area 2 / group 4 (raw 31-38) | n=203,merged candidate interval,203,,,10.551999999999182,2.0,3.0,30.0,38.0
+Area 3 / group 1 (raw 1-10) | n=41,merged candidate interval,41,,,1.9099999999999113,3.0,0.0,0.0,10.0
+Area 3 / group 2 (raw 11-20) | n=63,merged candidate interval,63,,,3.0059999999978118,3.0,1.0,10.0,20.0
+Area 3 / group 3 (raw 21-30) | n=124,merged candidate interval,124,,,5.938000000000102,3.0,2.0,20.0,30.0
+Area 3 / group 4 (raw 31-38) | n=109,merged candidate interval,109,,,5.488000000000511,3.0,3.0,30.0,38.0

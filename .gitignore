@@ -189,3 +189,17 @@ __pycache__/
 
 /q5_results/
 /q5_coherence_results/
+
+/q9_30_50hz_results/
+
+/q3_results/all_swr_candidates.csv
+/q3_results/all_swr_events.csv
+/q3_results/animal_*_all_swr_*sd/brain_area_*/*.png
+/q3_results/animal_*_all_swr_*sd_quadratic_diff/brain_area_*/*.png
+/q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium/brain_area_*/*.png
+/q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium/preview/brain_area_*/*.png
+/q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium/candidates.csv
+/q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium/threshold_crossings.csv
+/q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium_unfiltered*/brain_area_*/*.png
+/q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium_unfiltered*/candidates.csv
+/q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium_unfiltered*/threshold_crossings.csv
