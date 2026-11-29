@@ -1,0 +1,19 @@
+recording,status,reason,duration_s
+1,ok,,3350.972
+2,excluded,Spikes -6.444758..4648.907471 s outside LFP 0..4655.478000 s; verify timing metadata,
+3,ok,,4102.642
+4,ok,,3934.196
+5,ok,,3897.864
+6,ok,,3544.798
+7,ok,,5812.326
+8,ok,,4640.534
+9,ok,,5109.246
+10,ok,,5103.534
+11,ok,,3277.992
+12,excluded,Spikes 0.001363..4893.929164 s outside LFP 0..4893.928000 s; verify timing metadata,
+13,ok,,4084.326
+14,ok,,4221.206
+15,ok,,3934.984
+16,ok,,5033.994
+17,ok,,6046.362
+18,ok,,4296.024

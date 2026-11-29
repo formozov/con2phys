@@ -1,0 +1,23 @@
+{
+  "dataset": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset",
+  "fs": 500.0,
+  "band": [
+    4.0,
+    10.0
+  ],
+  "edge_seconds": 2.0,
+  "min_spikes": 50,
+  "spike_time_scale": 1.0,
+  "offsets": {},
+  "seed": 42,
+  "alpha": 0.05,
+  "n_permutations_mc": 99999,
+  "statistical_test": "two-sided paired mean sign-flip; exact for n<=20",
+  "multiplicity": "Holm across three area contrasts separately per threshold",
+  "ppc_units": "dimensionless",
+  "scipy": "1.16.3",
+  "statsmodels": "0.14.5",
+  "python": "3.13.9",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3"
+}

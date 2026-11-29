@@ -4,6 +4,32 @@ import nbformat as nb
 
 ROOT = Path(__file__).resolve().parent
 
+BOOTSTRAP_MARKDOWN = '''## Exploratory spikes-to-LFP bootstrap comparisons
+
+Compare **1->2, 3->2 and 3->1** using the saved primary-cohort mouse medians.
+This section can run after configuration using the existing `per_mouse.csv`, without
+refitting the recordings. It includes diagnostic-warning epochs and compares fitted
+GC scores; it does not validate the underlying VAR models or biological directionality.
+
+Two-sided, null-centered paired bootstrap-t tests use **100,000 mouse resamples**.
+Holm correction covers the **three requested pairwise comparisons**, as a separate
+exploratory family. The 95% percentile bootstrap intervals are pointwise, not
+multiplicity-adjusted. Mice remain the independent units; epochs are not resampled as mice.
+The original qualified-only analysis and its diagnostic thresholds still apply.
+
+The report, comparison tables, mouse rows and provenance are saved under `q6_results/`
+with the prefix `bootstrap_spikes_lfp`. Implementation: `q6_bootstrap.py`;
+scientific checks: `python -m unittest test_q6_bootstrap.py`.
+'''
+
+BOOTSTRAP_CODE = '''from q6_bootstrap import run as run_spikes_lfp_bootstrap
+
+bootstrap_results = run_spikes_lfp_bootstrap(
+    source=OUT / 'per_mouse.csv', out=OUT,
+    n_resamples=100_000, seed=6, alpha=0.05,
+)
+display(Markdown(bootstrap_results['report']))'''
+
 
 def build():
     md, code = nb.v4.new_markdown_cell, nb.v4.new_code_cell
@@ -98,6 +124,8 @@ display(results['direction_summary'].query(
 display(results['paired_comparisons'].query(
     "cohort == 'primary' and scope == 'LFP->LFP' and family == 'questionnaire_options'"))
 display(results['direction_summary'].query("cohort == 'primary' and family == 'all_six'"))'''),
+        md(BOOTSTRAP_MARKDOWN),
+        code(BOOTSTRAP_CODE),
         md('''## Diagnostic coverage and sensitivity
 
 Qualified models must be stable, reject every input unit root at 0.05, and pass adjusted

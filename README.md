@@ -1,5 +1,13 @@
 # con2phys
 
+The self-contained [final/Q10.ipynb](final/Q10.ipynb) recomputes classical
+pre-stimulus intrinsic timescales using 25 ms bins and lags 25, 50, ..., 400 ms.
+It includes paired recording-bootstrap intervals, whole-curve paired permutation
+tests with Holm correction, fit diagnostics, and classical sensitivity analyses.
+Run all cells to save a fresh result folder under `final/q10_classical_results/`.
+Rebuild with `python build_q10_classical_notebook.py --execute`; scientific checks:
+`python -m unittest test_q10_classical.py`.
+
 Q4 compares within-area mean spike time tiling coefficients at a +/-100 ms
 half-window. Open [Q4.ipynb](Q4.ipynb) for paired animal-level BCa bootstrap
 intervals, null-centered bootstrap-t tests and Holm correction across the three
@@ -17,7 +25,24 @@ duplicate-input controls and paired mouse-level comparisons. Results and resumab
 checkpoints go to `q6_results/`; read [the report](q6_results/report.md) before
 interpreting a directional ranking. Run `python -m unittest test_q6_analysis.py`
 for scientific checks. Requires statsmodels and threadpoolctl in addition to the
-NumPy/pandas/SciPy/Matplotlib stack. `Q6_phase_locking.ipynb` is questionnaire Q8.
+NumPy/pandas/SciPy/Matplotlib stack.
+
+For exploratory Q6 spikes-to-LFP comparisons of 1->2, 3->2 and 3->1, run
+`python q6_bootstrap.py`. This uses saved mouse medians, 100,000 null-centered
+paired bootstrap-t resamples and Holm correction across the three contrasts.
+The [bootstrap report](q6_results/bootstrap_spikes_lfp_report.md) includes
+diagnostic-warning fits and does not validate the VAR models. Scientific checks:
+`python -m unittest test_q6_bootstrap.py`.
+
+Q8 compares within-area 4–10 Hz spike–LFP phase locking in
+[Q8_phase_locking.ipynb](Q8_phase_locking.ipynb). PPC is dimensionless.
+The notebook reports paired two-sided mean sign-flip tests with Holm-adjusted
+p-values across the three area comparisons, alongside pointwise bootstrap
+intervals. Complete recordings receive equal weight. The primary threshold is
+50 spikes per neuron; 100/200-spike sensitivity tests form separate exploratory
+families. Outputs go to timestamped folders in `phase_locking_results/`.
+Requires statsmodels in addition to NumPy/pandas/SciPy/Matplotlib.
+Run `python -m unittest test_q8_statistics.py` for scientific checks.
 
 Q15 compares **LFP temporal complexity during `[stim_start, trial_end)`**.
 Open [Q15.ipynb](Q15.ipynb) and run all cells; all implementation and scientific

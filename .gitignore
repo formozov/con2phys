@@ -181,3 +181,11 @@ __pycache__/
 
 /q6_results/*
 !/q6_results/report.md
+!/q6_results/bootstrap_spikes_lfp_report.md
+
+/final/q10_classical_results/
+/final/q15_results/
+/final/q15_raw_results/
+
+/q5_results/
+/q5_coherence_results/
