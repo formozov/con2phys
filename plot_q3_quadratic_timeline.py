@@ -1,4 +1,4 @@
-"""Five-minute trial/filtered-quadratic-estimator timelines for animal 15."""
+"""Five-minute trial/filtered-quadratic-estimator timelines for any animal."""
 import argparse
 import json
 from pathlib import Path
@@ -14,7 +14,7 @@ import pandas as pd
 
 from q3_quadratic_criterion import filter_quadratic_curve
 from save_q3_swr_examples import quadratic_channel_difference
-from save_q3_quadratic_criterium import OUT, preserve_legacy
+from save_q3_quadratic_criterium import output_directory, preserve_legacy, load_trial_table
 
 
 def minute_label(value):
@@ -29,25 +29,20 @@ def peak_preserving_ranges(signal, fs, bin_samples=10):
                 maximum=np.maximum.reduceat(signal, starts))
 
 
-def run(chunk_minutes=5.0):
+def run(chunk_minutes=5.0, *, recording=15, out=None):
+    out = output_directory(recording) if out is None else Path(out)
     if not np.isfinite(chunk_minutes) or chunk_minutes <= 0:
         raise ValueError('Use a positive finite chunk length.')
-    preserve_legacy()
-    settings = json.loads((OUT / 'detection_settings.json').read_text(encoding='utf-8'))
+    preserve_legacy(out)
+    settings = json.loads((out / 'detection_settings.json').read_text(encoding='utf-8'))
     if settings['quadratic_filter']['band_hz'] != [100.0,225.0]:
         raise ValueError('Expected the current 100-225 Hz filtered-Q analysis.')
     fs, threshold = settings['fs'], settings['threshold']
-    candidates = pd.read_csv(OUT / 'candidates.csv')
-    groups = pd.read_csv(OUT / 'group_summary.csv').sort_values(['brain_area','channel'])
+    candidates = pd.read_csv(out / 'candidates.csv')
+    groups = pd.read_csv(out / 'group_summary.csv').sort_values(['brain_area','channel'])
     folder = Path(settings['dataset'])
-    trials = pd.read_csv(folder / 'trial_data.csv')
-    trials['trial_number'] = np.arange(1,len(trials)+1)
-    marker_values = trials[['trial_start','stim_start','outcome','trial_end']].to_numpy(dtype=float)
     duration_s = float(groups.duration_s.max())
-    if (not np.isfinite(marker_values).all() or (np.diff(marker_values,axis=1)<0).any()
-            or (marker_values[1:,0]<marker_values[:-1,-1]).any()
-            or marker_values.min()<0 or marker_values.max()>duration_s):
-        raise ValueError('Invalid trial timing or clock bounds.')
+    trials = load_trial_table(folder, duration_s)
     if (candidates.onset_s<0).any() or (candidates.stop_s>duration_s).any() or candidates.candidate_id.duplicated().any():
         raise ValueError('Invalid candidate bounds or IDs.')
     curves, group_events = {}, {}
@@ -66,7 +61,7 @@ def run(chunk_minutes=5.0):
             raise ValueError('Candidate table and group counts disagree.')
         group_events[key] = selected
         print(f'Prepared filtered Q: area {group.brain_area}, group {group.channel+1}.',flush=True)
-    output = OUT / 'timelines_5min' if chunk_minutes==5 else OUT / f'timelines_{chunk_minutes:g}min'
+    output = out / 'timelines_5min' if chunk_minutes==5 else out / f'timelines_{chunk_minutes:g}min'
     output.mkdir(parents=True,exist_ok=True)
     phase_specs = [('Trial','trial_start','trial_end','#bbc6d0'),
                    ('Pre-stimulus','trial_start','stim_start','#739ab8'),
@@ -149,7 +144,7 @@ def run(chunk_minutes=5.0):
         top.set_xlabel('Time from recording start (seconds)',labelpad=8)
         top.xaxis.set_major_locator(MultipleLocator(60))
         fig.suptitle(
-            f'Animal 15: filtered quadratic-difference estimator and trial timeline\n'
+            f'Animal {recording}: filtered quadratic-difference estimator and trial timeline\n'
             f'{window_start/60:.2f}-{window_stop/60:.2f} min | Q_100-225Hz >= {threshold:g}; '
             f'>= {settings["min_peaks"]} positive peaks in {settings["verification_window_ms"]:g} ms | '
             f'{len(visible_onsets):,} candidate onsets in this window',fontsize=15,y=.975)
@@ -162,19 +157,19 @@ def run(chunk_minutes=5.0):
             'negative filtered values are outside this requested display range.\n'
             f'Overview curves preserve minima/maxima in {bin_samples/fs*1000:g}-ms bins. '
             'Detection and peak counting use the complete 500-Hz curve, not this display reduction.\n'
-            'Phase bars span recorded trial markers; stimulus/outcome-delivery durations are not inferred. '
+            f'Phase bars use valid recorded markers ({trials.attrs["n_excluded"]} invalid trial rows omitted); delivery durations are not inferred. '
             'n counts onsets in the current half-open time window.',fontsize=8.5,va='bottom')
-        stem=output/f'animal_15_timeline_{minute_label(window_start/60)}_to_{minute_label(window_stop/60)}'
-        metadata=dict(recording=15,window_start_s=float(window_start),window_stop_s=float(window_stop),
+        stem=output/f'animal_{recording}_timeline_{minute_label(window_start/60)}_to_{minute_label(window_stop/60)}'
+        metadata=dict(recording=int(recording),window_start_s=float(window_start),window_stop_s=float(window_stop),
                       window_start_min=float(window_start/60),window_stop_min=float(window_stop/60),
-                      recording_duration_s=duration_s,n_candidate_onsets=len(visible_onsets),
+                      excluded_trial_rows=trials.attrs['n_excluded'],recording_duration_s=duration_s,n_candidate_onsets=len(visible_onsets),
                       total_candidates=len(candidates),group_onset_counts=counts,n_groups=len(groups),n_rows=n_rows,
                       quadratic_band_hz=settings['quadratic_filter']['band_hz'],threshold=threshold,
                       min_peaks=settings['min_peaks'],verification_window_ms=settings['verification_window_ms'],
                       quadratic_row_limits=[q_lower,q_upper],display_bin_samples=bin_samples,
                       display_bin_ms=bin_samples/fs*1000,display_method='peak-preserving min/max ranges; fixed positive display limits',
-                      detection_uses_display_reduction=False,source_candidates=str(OUT/'candidates.csv'),
-                      source_settings=str(OUT/'detection_settings.json'),source_trial_csv=str(folder/'trial_data.csv'))
+                      detection_uses_display_reduction=False,source_candidates=str(out/'candidates.csv'),
+                      source_settings=str(out/'detection_settings.json'),source_trial_csv=str(folder/'trial_data.csv'))
         fig.savefig(stem.with_suffix('.png'),dpi=220,metadata={'QuadraticTimeline':json.dumps(metadata)},
                     pil_kwargs={'compress_level':3})
         fig.savefig(stem.with_suffix('.svg'))
@@ -187,7 +182,7 @@ def run(chunk_minutes=5.0):
         raise ValueError('The time windows do not cover every candidate onset exactly once.')
     pd.DataFrame(window_counts).to_csv(output/'window_group_counts.csv',index=False)
     (output/'timeline_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
-    preserve_legacy()
+    preserve_legacy(out)
     print(f'Completed {len(manifest)} windows covering all {len(candidates):,} detections and '
           f'{duration_s:.3f} seconds. Original SD results unchanged.',flush=True)
     return manifest
@@ -195,6 +190,7 @@ def run(chunk_minutes=5.0):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--recording',type=int,default=15)
     parser.add_argument('--chunk-minutes',type=float,default=5.0)
     args=parser.parse_args()
-    run(args.chunk_minutes)
+    run(args.chunk_minutes, recording=args.recording)

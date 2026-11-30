@@ -1,0 +1,30 @@
+{
+  "recordings": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "max_examples_per_group": 100,
+  "detector": "same signed filtered-Q criterion as animal 15",
+  "counting_unit": "per channel group; no cross-channel deduplication",
+  "interpretation": "custom-rule candidates; no artifact rejection or physiological SWR confirmation",
+  "n_candidates": 572153,
+  "n_example_images": 10513,
+  "n_timeline_windows": 277,
+  "status": "complete"
+}

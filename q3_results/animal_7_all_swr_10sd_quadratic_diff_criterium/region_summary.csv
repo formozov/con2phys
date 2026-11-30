@@ -1,0 +1,4 @@
+brain_area,n_candidates,n_channel_groups,n_qualified_windows
+1,20,2,25
+2,12,3,32
+3,32526,5,135446

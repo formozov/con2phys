@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "animals": 18,
+  "candidates": 572153,
+  "example_images": 10513,
+  "timeline_windows": 277,
+  "channel_groups": 210,
+  "invalid_trial_display_rows": 12,
+  "checks": [
+    "animal identities, candidate intervals, group counts and peak-count minimum",
+    "selected image IDs, image existence and representative PNG metadata",
+    "all timeline window/group counts, contiguous recording coverage and PNG/SVG/PDF existence",
+    "legacy SD files unchanged"
+  ]
+}

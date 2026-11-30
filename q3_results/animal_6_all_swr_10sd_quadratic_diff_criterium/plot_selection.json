@@ -1,0 +1,8 @@
+{
+  "total_candidates": 25572,
+  "plotted_candidates": 369,
+  "max_per_group": 100,
+  "selection": "evenly spaced candidate ranks by onset within each area/group",
+  "time_zero": "filtered quadratic candidate onset",
+  "n_panels": 5
+}

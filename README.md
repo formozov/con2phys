@@ -55,6 +55,22 @@ and candidate intervals/onsets for all nine area/group combinations. Each curve
 uses the fixed `[0, 1e-7]` scale and peak-preserving 20-ms display ranges;
 detection still uses the full 500-Hz curve and all candidate rows.
 
+Run the same quadratic analysis for all 18 animals with
+`python run_q3_quadratic_all_animals.py --animal-workers 2 --plot-workers 4`.
+Each animal gets `q3_results/animal_<id>_all_swr_10sd_quadratic_diff_criterium/`,
+containing all candidate/crossing tables, an overview, up to 100 evenly spaced
+five-panel examples per channel group, and five-minute PNG/SVG/PDF timelines.
+The batch reuses completed matching animal-15 outputs and validates coverage.
+Combined animal, group and region summaries and a completion manifest are saved
+under `q3_results/all_animals_quadratic_diff_criterium/`. Review the results in
+[Q3_all_animals_quadratic_criterium.ipynb](Q3_all_animals_quadratic_criterium.ipynb).
+Rates count candidates
+per channel group without deduplication or artifact rejection. Both single-animal
+scripts accept `--recording <id>`. Trial rows with missing, unordered or out-of-bounds
+markers are omitted from displays and recorded in `trial_timing_audit.csv`;
+detection always covers the complete LFP, including those intervals.
+Checks: `python -m unittest test_q3_quadratic_criterion.py test_q3_quadratic_animals.py`.
+
 Q3 lists ripple-band SWR candidates across full recordings and all consecutive
 10-channel averages. In [Q3.ipynb](Q3.ipynb), set `SWR_UPPER_SD` in the SWR
 configuration cell, then rerun the scan cell. The selected setting is a 10 x envelope-SD

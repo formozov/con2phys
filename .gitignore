@@ -203,3 +203,12 @@ __pycache__/
 /q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium_unfiltered*/brain_area_*/*.png
 /q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium_unfiltered*/candidates.csv
 /q3_results/animal_15_all_swr_10sd_quadratic_diff_criterium_unfiltered*/threshold_crossings.csv
+/q3_results/animal_*_all_swr_10sd_quadratic_diff_criterium/brain_area_*/*.png
+/q3_results/animal_*_all_swr_10sd_quadratic_diff_criterium/candidates.csv
+/q3_results/animal_*_all_swr_10sd_quadratic_diff_criterium/threshold_crossings.csv
+/q3_results/animal_*_all_swr_10sd_quadratic_diff_criterium/timelines_5min/*.png
+/q3_results/animal_*_all_swr_10sd_quadratic_diff_criterium/timelines_5min/*.svg
+/q3_results/animal_*_all_swr_10sd_quadratic_diff_criterium/timelines_5min/*.pdf
+/q3_results/quadratic_all_animals_run.log
+/q3_results/quadratic_*_run.log
+/q3_results/animal_*_all_swr_10sd_quadratic_diff_criterium/examples.lock

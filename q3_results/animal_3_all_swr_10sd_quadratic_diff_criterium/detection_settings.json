@@ -1,0 +1,65 @@
+{
+  "detector": "100-225 Hz filtered quadratic-difference threshold plus positive peak count",
+  "recording": 3,
+  "dataset": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset\\3\\3",
+  "fs": 500.0,
+  "group_size": 10,
+  "quadratic_definition": "Q(t) = sum_i (raw_i(t) - mean_channels(raw(t)))^2",
+  "input": "original unfiltered channels within each consecutive channel group",
+  "quadratic_filter": {
+    "band_hz": [
+      100.0,
+      225.0
+    ],
+    "order": 2,
+    "type": "Butterworth",
+    "implementation": "sosfiltfilt on the full recording Q curve",
+    "signed": true,
+    "rectified": false
+  },
+  "threshold": 1e-08,
+  "threshold_comparison": "filtered_Q(t) >= threshold",
+  "peak_definition": "SciPy find_peaks positive local maxima of filtered Q(t), height >= threshold; flat peaks counted once at their center",
+  "min_peaks": 4,
+  "verification_window_ms": 50.0,
+  "verification_window_samples": 25,
+  "verification_interval": "[onset, onset + 50 ms); complete windows only",
+  "onset": "first sample of an upward filtered_Q>=threshold crossing; earliest qualifying crossing after overlap grouping",
+  "grouping": "merge overlapping qualified verification windows only; touching windows remain separate",
+  "candidate_interval": "union of overlapping qualified verification windows; not an independently measured ripple duration",
+  "old_10sd_gate_used": false,
+  "old_candidate_table_used": false,
+  "extra_prominence_or_peak_distance": null,
+  "extra_duration_or_artifact_rule": null,
+  "plotting": {
+    "lowpass_hz": 55.0,
+    "lowpass_order": 4,
+    "high_band_hz": [
+      100.0,
+      225.0
+    ],
+    "high_order": 2,
+    "forward_backward": true,
+    "min_window_s": 1.0,
+    "time_zero": "filtered quadratic candidate onset",
+    "quadratic_y_limits": [
+      0.0,
+      1e-07
+    ],
+    "quadratic_panel": "raw Q in gray, signed band-passed Q in purple; negative part clipped by requested positive limits",
+    "trial_rows": [
+      "Trial",
+      "Pre-stimulus",
+      "Stimulus -> outcome",
+      "Outcome -> trial end",
+      "Candidate"
+    ]
+  },
+  "n_candidates": 24539,
+  "n_groups": 12,
+  "trial_display": {
+    "n_total": 478,
+    "n_excluded": 5,
+    "policy": "omit invalid marker rows from plots only; detect on complete LFP"
+  }
+}

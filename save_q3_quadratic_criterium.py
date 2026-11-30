@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy.signal import butter, sosfiltfilt
 
-from q3_quadratic_criterion import detect_quadratic_candidates, filter_quadratic_curve
+from q3_quadratic_criterion import CANDIDATE_COLUMNS, detect_quadratic_candidates, filter_quadratic_curve
 from save_q3_swr_examples import quadratic_channel_difference, draw_trial_timeline, TRIAL_TIMELINE_ROWS
 
 
@@ -20,6 +20,47 @@ ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / 'q3_results'
 OUT = RESULTS / 'animal_15_all_swr_10sd_quadratic_diff_criterium'
 LEGACY_OUT = RESULTS / 'animal_15_all_swr_10sd_quadratic_diff'
+
+
+def output_directory(recording=15):
+    return RESULTS / f'animal_{int(recording)}_all_swr_10sd_quadratic_diff_criterium'
+
+
+def recording_directory(dataset, recording):
+    folder = Path(dataset) / str(int(recording))
+    if not (folder / 'lfp_1.npy').exists():
+        folder = folder / str(int(recording))
+    for name in ('lfp_1.npy', 'lfp_2.npy', 'lfp_3.npy', 'trial_data.csv'):
+        if not (folder / name).is_file():
+            raise FileNotFoundError(folder / name)
+    return folder
+
+
+def load_trial_table(folder, duration_s, audit_dir=None):
+    """Keep original trial numbers and omit invalid marker rows from displays only."""
+    trials = pd.read_csv(Path(folder) / 'trial_data.csv')
+    trials['trial_number'] = np.arange(1, len(trials) + 1)
+    values = trials[['trial_start', 'stim_start', 'outcome', 'trial_end']].to_numpy(dtype=float)
+    finite = np.isfinite(values).all(axis=1)
+    ordered = (np.diff(values, axis=1) >= 0).all(axis=1)
+    bounded = ((values >= 0) & (values <= duration_s)).all(axis=1)
+    valid = finite & ordered & bounded
+    audit = trials.copy()
+    audit['included_in_trial_display'] = valid
+    audit['exclusion_reason'] = [
+        '; '.join(reason for failed, reason in (
+            (not f, 'nonfinite marker'), (f and not o, 'markers out of order'),
+            (f and not b, 'marker outside recording')) if failed)
+        for f, o, b in zip(finite, ordered, bounded)]
+    if audit_dir is not None:
+        audit.to_csv(Path(audit_dir) / 'trial_timing_audit.csv', index=False)
+    selected = trials.loc[valid].copy()
+    v = selected[['trial_start', 'stim_start', 'outcome', 'trial_end']].to_numpy(dtype=float)
+    if len(v) > 1 and (v[1:, 0] < v[:-1, -1]).any():
+        raise ValueError('Overlapping valid trials require inspection.')
+    selected.attrs['n_excluded'] = int((~valid).sum())
+    selected.attrs['n_total'] = len(trials)
+    return selected
 
 
 def legacy_state():
@@ -37,8 +78,8 @@ def legacy_state():
     return state
 
 
-def preserve_legacy():
-    snapshot = OUT / 'legacy_snapshot.json'
+def preserve_legacy(out=None):
+    snapshot = (OUT if out is None else Path(out)) / 'legacy_snapshot.json'
     state = legacy_state()
     if snapshot.exists():
         if state != json.loads(snapshot.read_text(encoding='utf-8')):
@@ -47,26 +88,29 @@ def preserve_legacy():
         snapshot.write_text(json.dumps(state, indent=2) + '\n', encoding='utf-8')
 
 
-def detect_all(threshold=1e-8, min_peaks=4, window_ms=50.0):
-    OUT.mkdir(parents=True, exist_ok=True)
-    preserve_legacy()
+def detect_all(threshold=1e-8, min_peaks=4, window_ms=50.0, *, recording=15, out=None):
+    out = output_directory(recording) if out is None else Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    preserve_legacy(out)
     source = json.loads((RESULTS / 'config.json').read_text(encoding='utf-8'))
-    folder = Path(source['dataset']) / '15'
-    if not (folder / 'lfp_1.npy').exists():
-        folder = folder / '15'
+    folder = recording_directory(source['dataset'], recording)
     fs, group_size = float(source['fs']), int(source['group_size'])
+    duration_s = np.load(folder / "lfp_1.npy", mmap_mode="r").shape[1] / fs
+    trials = load_trial_table(folder, duration_s, audit_dir=out)
     candidates, trigger_tables, group_rows = [], [], []
     next_id = 1
     for area in (1, 2, 3):
         input_file = folder / f'lfp_{area}.npy'
         raw = np.load(input_file, mmap_mode='r')
+        if raw.ndim != 2 or raw.shape[1] / fs != duration_s:
+            raise ValueError("Brain regions must share the same recording duration.")
         for channel, first in enumerate(range(0, raw.shape[0], group_size)):
             last = min(first + group_size, raw.shape[0])
             raw_q = quadratic_channel_difference(raw[first:last])
             q = filter_quadratic_curve(raw_q, fs, band=(100.0, 225.0), order=2)
             detected, triggers, peaks = detect_quadratic_candidates(
                 q, fs, threshold, min_peaks, window_ms, allow_signed=True)
-            metadata = dict(recording=15, brain_area=area, channel=channel,
+            metadata = dict(recording=int(recording), brain_area=area, channel=channel,
                             raw_channel_start=first, raw_channel_stop=last)
             for row in detected.to_dict('records'):
                 onset = row['onset_sample']
@@ -78,7 +122,7 @@ def detect_all(threshold=1e-8, min_peaks=4, window_ms=50.0):
                     row[f'filtered_{key}'] = row[key]
                     row[key] = float(getattr(raw_q[onset:stop], statistic)())
                 window_stop = onset + int(round(window_ms * fs / 1000))
-                first_peaks = peaks[(peaks >= onset) & (peaks < window_stop)]
+                first_peaks = peaks[np.searchsorted(peaks, onset):np.searchsorted(peaks, window_stop)]
                 row.update(**metadata, candidate_id=next_id, verification_stop_sample=window_stop,
                            verification_stop_s=window_stop / fs,
                            first_window_peak_samples=json.dumps(first_peaks.tolist()),
@@ -94,18 +138,23 @@ def detect_all(threshold=1e-8, min_peaks=4, window_ms=50.0):
                   f'from {int(triggers.qualified.sum())} qualifying windows.', flush=True)
     table = pd.DataFrame(candidates)
     if table.empty:
-        table = pd.DataFrame(columns=['candidate_id', 'recording', 'brain_area', 'channel',
-                                     'onset_sample', 'stop_sample', 'onset_s', 'stop_s'])
+        table = pd.DataFrame(columns=CANDIDATE_COLUMNS + [
+            'candidate_id', 'recording', 'brain_area', 'channel', 'raw_channel_start',
+            'raw_channel_stop', 'filtered_quadratic_at_onset', 'raw_quadratic_at_onset',
+            'filtered_quadratic_diff_event_sum', 'filtered_quadratic_diff_event_mean',
+            'filtered_quadratic_diff_event_max', 'verification_stop_sample',
+            'verification_stop_s', 'first_window_peak_samples', 'quadratic_threshold',
+            'min_required_peaks', 'n_raw_channels', 'input_file'])
     groups = pd.DataFrame(group_rows)
-    table.to_csv(OUT / 'candidates.csv', index=False)
-    groups.to_csv(OUT / 'group_summary.csv', index=False)
-    pd.concat(trigger_tables, ignore_index=True).to_csv(OUT / 'threshold_crossings.csv', index=False)
+    table.to_csv(out / 'candidates.csv', index=False)
+    groups.to_csv(out / 'group_summary.csv', index=False)
+    pd.concat(trigger_tables, ignore_index=True).to_csv(out / 'threshold_crossings.csv', index=False)
     regions = groups.groupby('brain_area', as_index=False).agg(
         n_candidates=('n_candidates', 'sum'), n_channel_groups=('channel', 'size'),
         n_qualified_windows=('n_qualified_windows', 'sum'))
-    regions.to_csv(OUT / 'region_summary.csv', index=False)
+    regions.to_csv(out / 'region_summary.csv', index=False)
     settings = dict(
-        detector='100-225 Hz filtered quadratic-difference threshold plus positive peak count', recording=15,
+        detector='100-225 Hz filtered quadratic-difference threshold plus positive peak count', recording=int(recording),
         dataset=str(folder), fs=fs, group_size=group_size,
         quadratic_definition='Q(t) = sum_i (raw_i(t) - mean_channels(raw(t)))^2',
         input='original unfiltered channels within each consecutive channel group',
@@ -128,9 +177,11 @@ def detect_all(threshold=1e-8, min_peaks=4, window_ms=50.0):
                       quadratic_panel='raw Q in gray, signed band-passed Q in purple; negative part clipped by requested positive limits',
                       trial_rows=TRIAL_TIMELINE_ROWS),
         n_candidates=len(table), n_groups=len(groups),
+        trial_display=dict(n_total=trials.attrs["n_total"], n_excluded=trials.attrs["n_excluded"],
+                           policy="omit invalid marker rows from plots only; detect on complete LFP"),
     )
-    (OUT / 'detection_settings.json').write_text(json.dumps(settings, indent=2) + '\n', encoding='utf-8')
-    preserve_legacy()
+    (out / 'detection_settings.json').write_text(json.dumps(settings, indent=2) + '\n', encoding='utf-8')
+    preserve_legacy(out)
     print(regions.to_string(index=False), flush=True)
     print(f'Total alternative candidates: {len(table)}', flush=True)
     return table, groups, settings
@@ -151,10 +202,12 @@ def select_plot_candidates(candidates, max_per_group=None):
 
 
 def render_group(task):
-    area, channel, max_per_group, preview = task
-    settings = json.loads((OUT / 'detection_settings.json').read_text(encoding='utf-8'))
+    area, channel, max_per_group, preview, out = task
+    out = Path(out)
+    settings = json.loads((out / 'detection_settings.json').read_text(encoding='utf-8'))
     fs = settings['fs']
-    candidates = pd.read_csv(OUT / 'candidates.csv')
+    recording = settings['recording']
+    candidates = pd.read_csv(out / 'candidates.csv')
     candidates = candidates.loc[(candidates.brain_area == area) & (candidates.channel == channel)]
     candidates = select_plot_candidates(candidates, max_per_group)
     input_file = Path(candidates.iloc[0].input_file)
@@ -167,14 +220,8 @@ def render_group(task):
     plot = settings['plotting']
     low = sosfiltfilt(butter(plot['lowpass_order'], plot['lowpass_hz'], btype='lowpass', fs=fs, output='sos'), average)
     high = sosfiltfilt(butter(plot['high_order'], plot['high_band_hz'], btype='bandpass', fs=fs, output='sos'), average)
-    trials = pd.read_csv(input_file.parent / 'trial_data.csv')
-    values = trials[['trial_start', 'stim_start', 'outcome', 'trial_end']].to_numpy(dtype=float)
-    if (not np.isfinite(values).all() or (np.diff(values, axis=1) < 0).any()
-            or (values[1:, 0] < values[:-1, -1]).any()
-            or values.min() < 0 or values.max() > average.size / fs):
-        raise ValueError('Invalid trial clock or trial ordering.')
-    trials['trial_number'] = np.arange(1, len(trials) + 1)
-    plot_root = OUT / 'preview' if preview else OUT
+    trials = load_trial_table(input_file.parent, average.size / fs)
+    plot_root = out / 'preview' if preview else out
     image_dir = plot_root / f'brain_area_{area}'
     image_dir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -222,9 +269,9 @@ def render_group(task):
         axes[-1].set(xlabel='Time from filtered-quadratic candidate onset (ms)', xlim=(t[0], t[-1]))
         fig.suptitle(
             f'Filtered quadratic criterion: Q_100-225Hz >= {settings["threshold"]:g} and >= {settings["min_peaks"]} positive peaks in 50 ms\n'
-            f'Animal 15 | area {area} | group {channel + 1} (raw channels {first + 1}-{last}) | '
+            f'Animal {recording} | area {area} | group {channel + 1} (raw channels {first + 1}-{last}) | '
             f'onset {origin_s:.3f} s | qualified-window span {event.duration_ms:.1f} ms', fontsize=12)
-        filename = f'recording_15_area_{area}_group_{channel + 1:02d}_qcandidate_{event.candidate_id:06d}.png'
+        filename = f'recording_{recording}_area_{area}_group_{channel + 1:02d}_qcandidate_{event.candidate_id:06d}.png'
         metadata = dict(FigurePanelCount='5', QuadraticDifferenceYLim=json.dumps([0.0, 1e-7]),
                         DetectionCriterion='100-225 Hz filtered Q threshold plus >=4 positive peaks in 50 ms; no legacy SD gate',
                         QuadraticDetectionBandHz=json.dumps(q_filter['band_hz']),
@@ -246,14 +293,22 @@ def render_group(task):
     return pd.DataFrame(rows)
 
 
-def export_plots(workers=8, max_per_group=None, preview=False):
-    preserve_legacy()
-    candidates = pd.read_csv(OUT / 'candidates.csv')
+def export_plots(workers=8, max_per_group=None, preview=False, *, recording=15, out=None):
+    out = output_directory(recording) if out is None else Path(out)
+    preserve_legacy(out)
+    candidates = pd.read_csv(out / 'candidates.csv')
     if candidates.empty:
+        plot_root = out / 'preview' if preview else out
+        plot_root.mkdir(parents=True, exist_ok=True)
+        candidates.assign(image=pd.Series(dtype=str)).to_csv(plot_root / 'examples_index.csv', index=False)
+        (plot_root / 'plot_selection.json').write_text(json.dumps(dict(
+            total_candidates=0, plotted_candidates=0, max_per_group=max_per_group,
+            selection='no qualifying candidates', time_zero='filtered quadratic candidate onset',
+            n_panels=5), indent=2) + '\n', encoding='utf-8')
         print('No qualifying candidates to plot.', flush=True)
         return
     selected = select_plot_candidates(candidates, max_per_group)
-    tasks = [(int(a), int(c), max_per_group, preview)
+    tasks = [(int(a), int(c), max_per_group, preview, str(out))
              for a, c in candidates[['brain_area', 'channel']].drop_duplicates().itertuples(index=False, name=None)]
     indexes = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -264,23 +319,24 @@ def export_plots(workers=8, max_per_group=None, preview=False):
     index = pd.concat(indexes, ignore_index=True).sort_values(['brain_area', 'channel', 'onset_s'])
     if len(index) != len(selected) or set(index.candidate_id) != set(selected.candidate_id):
         raise ValueError('Image index does not cover the selected new candidates.')
-    plot_root = OUT / 'preview' if preview else OUT
+    plot_root = out / 'preview' if preview else out
     index.to_csv(plot_root / 'examples_index.csv', index=False)
     (plot_root / 'plot_selection.json').write_text(json.dumps(dict(
         total_candidates=len(candidates), plotted_candidates=len(index), max_per_group=max_per_group,
         selection='all candidates' if max_per_group is None else 'evenly spaced candidate ranks by onset within each area/group',
         time_zero='filtered quadratic candidate onset', n_panels=5,
     ), indent=2) + '\n', encoding='utf-8')
-    preserve_legacy()
+    preserve_legacy(out)
     print(f'Saved {len(index)} onset-aligned five-panel images to {plot_root}', flush=True)
 
 
-def plot_overview():
-    settings = json.loads((OUT / 'detection_settings.json').read_text(encoding='utf-8'))
-    trials = pd.read_csv(Path(settings['dataset']) / 'trial_data.csv')
-    candidates = pd.read_csv(OUT / 'candidates.csv')
-    groups = pd.read_csv(OUT / 'group_summary.csv')
+def plot_overview(*, recording=15, out=None):
+    out = output_directory(recording) if out is None else Path(out)
+    settings = json.loads((out / 'detection_settings.json').read_text(encoding='utf-8'))
+    candidates = pd.read_csv(out / 'candidates.csv')
+    groups = pd.read_csv(out / 'group_summary.csv')
     duration = float(groups.duration_s.max())
+    trials = load_trial_table(settings["dataset"], duration)
     fig, ax = plt.subplots(figsize=(22, 10))
     fig.subplots_adjust(left=.23, right=.985, bottom=.13, top=.87)
     labels = ['Trial', 'Pre-stimulus', 'Stimulus -> outcome', 'Outcome -> trial end', 'Trial end (timestamp)']
@@ -302,12 +358,12 @@ def plot_overview():
            xlabel='Time from recording start (minutes)',ylabel='Trial phase / onset by area and group')
     ax.set_xticks(np.arange(0,duration/60+1,5))
     ax.grid(axis='x',alpha=.25)
-    fig.suptitle(f'Animal 15: 100-225 Hz filtered quadratic-difference criterion | {len(candidates):,} candidates\n'
+    fig.suptitle(f'Animal {recording}: 100-225 Hz filtered quadratic-difference criterion | {len(candidates):,} candidates\n'
                  f'Filtered Q >= {settings["threshold"]:g} and >= {settings["min_peaks"]} positive peaks in the first 50 ms',fontsize=15)
     fig.text(.23,.035,'Ticks show candidate onsets; overlapping qualified windows are grouped. No legacy 10-SD gate is applied.\n'
              'Trial phase bars span recorded markers; no stimulus/outcome-delivery duration is inferred.',fontsize=9)
-    fig.savefig(OUT/'full_recording_quadratic_criterium.png',dpi=180)
-    fig.savefig(OUT/'full_recording_quadratic_criterium.pdf')
+    fig.savefig(out/'full_recording_quadratic_criterium.png',dpi=180)
+    fig.savefig(out/'full_recording_quadratic_criterium.pdf')
     plt.close(fig)
 
 
@@ -316,12 +372,13 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--detect-only', action='store_true')
     mode.add_argument('--plot-only', action='store_true')
+    parser.add_argument('--recording', type=int, default=15)
     parser.add_argument('--workers', type=int, default=8)
     parser.add_argument('--max-per-group', type=int)
     parser.add_argument('--preview', action='store_true')
     args = parser.parse_args()
     if not args.plot_only:
-        detect_all()
-        plot_overview()
+        detect_all(recording=args.recording)
+        plot_overview(recording=args.recording)
     if not args.detect_only:
-        export_plots(args.workers, args.max_per_group, args.preview)
+        export_plots(args.workers, args.max_per_group, args.preview, recording=args.recording)
