@@ -1,0 +1,13 @@
+{
+  "question": 9,
+  "questionnaire_choice": 1,
+  "computed_choice": 1,
+  "choice_matches": true,
+  "questionnaire_convention_choice": 1,
+  "numeric_fields_matching": 9,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 1.0. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "Signed beta and the original robust-regression settings reproduce the stated proxy, not the earlier 30\u2013100 Hz exponent analysis. Accepted-channel counts are recomputed. A spectral slope ranking is conditional evidence, not a validated biological E/I ratio.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

@@ -1,0 +1,13 @@
+{
+  "question": 6,
+  "questionnaire_choice": 3,
+  "computed_choice": 4,
+  "choice_matches": false,
+  "questionnaire_convention_choice": 3,
+  "numeric_fields_matching": 2,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 3->1. Both Holm-adjusted contrasts support this leader. These are exploratory fitted scores; a directional inference also requires adequate model diagnostics. Fewer than eight mice pass the diagnostic coverage gate, so no validated strongest direction is established.",
+  "method_audit": "The PDF selects 3\u21921 using descriptive spikes\u2192LFP scores, including diagnostic-warning fits. A scientifically qualified answer can be 'not enough data' despite significant fitted-score contrasts. Historical values used 15 mice after excluding duplicated LFPs 11/12 and a timing failure; current inputs/cohorts are audited anew. The printed CIs also differ slightly from the saved 100,000-resample CIs.",
+  "n_mice": 16,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

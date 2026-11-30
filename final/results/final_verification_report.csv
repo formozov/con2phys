@@ -1,0 +1,16 @@
+question,PDF_option,current_qualified_option,questionnaire_convention_option,current_fields_matching,historical_fields_matching,current_mice,historical_mice,recommended_option,recommended_answer,recommendation_reason,choice_made_automatically
+1,2,2,2,8/9,,18,,2,Area 2,Area 2 has the lowest mean firing rate with support against both alternatives.,True
+2,3,3,3,2/9,,18,,3,Area 3,Area 3 has the highest broadband power; use corrected area labels and computed intervals.,True
+3,4,4,4,9/9,,15,,4,Not enough evidence for a unique answer,Confirmed physiological SWR density is unavailable; retain candidate counts separately.,True
+4,4,4,4,3/9,,18,,4,Not enough evidence for a unique answer,Area 2 leads descriptively but does not exceed both alternatives in corrected comparisons.,True
+5,4,4,4,0/9,9/9,18,16.0,4,Not enough evidence for a unique answer,Pair 2-3 leads descriptively but does not significantly exceed pair 1-2.,True
+6,3,4,3,2/9,5/9,16,15.0,4,Not enough evidence for a unique answer,The VAR diagnostic coverage gate fails; a descriptive 3->1 maximum is insufficient for a validated directional winner.,True
+7,3,3,3,7/9,,18,,3,Area 3,Area 3 has the highest supported narrow-waveform fraction under the documented putative-FS classifier.,True
+8,3,3,3,8/9,,16,,3,Area 3,Area 3 has the highest supported within-area PPC.,True
+9,1,1,1,9/9,,18,,1,Area 1,Area 1 has the highest supported signed spectral beta; retain its interpretation as an indirect excitation proxy.,True
+10,3,4,3,9/9,,18,,4,Not enough evidence for a unique answer,"Area 2 has no reliable decay estimate, so a shortest timescale across all three areas cannot be established.",True
+11,4,4,4,9/9,,18,,4,Not enough evidence for a unique answer,Area 3 has the highest mean balanced accuracy but does not significantly exceed both other areas.,True
+12,4,4,4,9/9,,18,,4,Not enough evidence for a unique answer,Stimulus-to-outcome leads descriptively but does not significantly exceed outcome-to-end.,True
+13,1,1,1,9/9,,18,,1,Area 1,Area 1 has the highest supported five-neuron participation ratio.,True
+14,4,4,4,9/9,,18,,4,Not enough evidence for a unique answer,A uniquely lowest area is unsupported at 5 ms and the descriptive minimum changes across timescales.,True
+15,1,1,1,0/9,9/9,18,16.0,1,Area 1,Area 1 has the highest supported normalized MSE AUC in the current cohort.,True

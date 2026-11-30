@@ -1,0 +1,13 @@
+{
+  "question": 2,
+  "questionnaire_choice": 3,
+  "computed_choice": 3,
+  "choice_matches": true,
+  "questionnaire_convention_choice": 3,
+  "numeric_fields_matching": 2,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 3.0. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "The PDF selects Area 3, but its numeric rows for Areas 1 and 3 are reversed relative to the original analysis. No channels or animals are removed for line noise. Current raw-file changes can also change the reproduced values; see 00_Verification.ipynb.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

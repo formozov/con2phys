@@ -1,0 +1,10 @@
+label,quantity,questionnaire,computed,difference,rounding_tolerance,matches_printed_precision
+1,mean,,,,,True
+1,ci_low,,,,,True
+1,ci_high,,,,,True
+2,mean,,,,,True
+2,ci_low,,,,,True
+2,ci_high,,,,,True
+3,mean,,,,,True
+3,ci_low,,,,,True
+3,ci_high,,,,,True

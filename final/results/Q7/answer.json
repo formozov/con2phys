@@ -1,0 +1,12 @@
+{
+  "question": 7,
+  "questionnaire_choice": 3,
+  "computed_choice": 3,
+  "choice_matches": true,
+  "numeric_fields_matching": 7,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 3.0. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "The PDF Area 1 mean is 25.91%; the original computation is 25.9408935% (25.94% rounded). The area-3 upper CI is also truncated to 49.98 instead of rounding 49.98735 to 49.99. Narrow-waveform labels remain putative.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

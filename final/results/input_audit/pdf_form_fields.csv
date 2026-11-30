@@ -1,0 +1,722 @@
+page,field,value,appearance
+1,q1choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000B,Off
+1,q1choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000B
+1,q1choice,/\Fld@default ,Off
+1,q1choice,/\Fld@default ,Off
+1,q1field1,7.99,
+1,q1field2,"[6.89, 9.15]",
+1,q1field3,Hz,
+1,q1field4,5.31,
+1,q1field5,"[4.62, 6.06]",
+1,q1field6,Hz,
+1,q1field7,6.99,
+1,q1field8,"[6.15, 7.90]",
+1,q1field9,Hz,
+1,q1field10,"Spike trains from all 18 animals was included in the analysis. Firing rate (Hz) is defined as number of spikes per recording duration in seconds. The entire recordings was used without excluding periods associated with trials.
+The mean value was obtain by avaraging firing rates of each neuron across a given animal and brain area. 95% confedance intervales were determined bootstapping with 10000 samples. Animal-level bootstapping was performed. The statistical significance (p < 0.05) was established by paired bootstrap differences at animal-level with Holm-correction applied.
+
+
+",
+2,q2choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000C,Off
+2,q2choice,/\Fld@default ,Off
+2,q2choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000C
+2,q2choice,/\Fld@default ,Off
+2,q2field11,5.84e-08,
+2,q2field12,"[5.30, 6.47] e-08",
+2,q2field13,(LFP Units)^2,
+2,q2field14,1.14e-08,
+2,q2field15,"[0.93, 1.35] e-08",
+2,q2field16,(LFP Units)^2,
+2,q2field17,2.54e-09,
+2,q2field18,"[1.55, 6.03] e-09",
+2,q2field19,(LFP Units)^2,
+2,q2field20,"The analysis was performed as following: 
+
+All animals and brain areas were included in the analysis. LFP spectra and power in the range 1-100 Hz were calculated for each channel using ""compute_spectrum"" and ""compute_absolute_power"" funcitons from NeuroDSP package. These values were avaraged for each animal and brain region.
+
+95% C.I. is found by resampling whole animals and uses bootstrap to estimate uncertainty around each mean difference. These intervals are unadjusted for multiple comparisons.
+
+The statistical analysis uses paired differences, generate bootstap-t distribution, calculate two-sided p-value and applies Holm-correction.
+
+Holm correction was applied. p < 0.05 indicate statistical significance.
+
+Note: In animals #2,#10, #14 and #15 an artifact in the range 50 - 75 Hz was present but the artifact did not change the relative order of the spectral curves, therefore it has a negligible effect on the final judjement about the highest briadband LFP power and thus was not considered as a signature for exclusion of this animals from the analysis. 
+
+
+
+
+
+
+",
+3,q3choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040,Off
+3,q3choice,/\Fld@default ,Off
+3,q3choice,/\Fld@default ,Off
+3,q3choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040
+3,q3field21,n.a.,
+3,q3field22,n.a.,
+3,q3field23,SWR/min,
+3,q3field24,n.a.,
+3,q3field25,n.a.,
+3,q3field26,SWR/min,
+3,q3field27,n.a.,
+3,q3field28,n.a.,
+3,q3field29,SWR/min,
+3,q3field30,"Animals 2, 14 and 15 were excluded from the analysis due to strong artefacts at 60 Hz and their harmonic at 120 and 240 that can mimic SWR.
+
+Two methods for the detection of SWR ripples were probed: (1) each 10 channel was avaraged to form groups, the average was filtered at 100–225 Hz, and a smoothed Hilbert amplitude envelope was claculated. A candidate boundaries occur where the envelope exceeds 2 × its standard deviation. A candidate qualifies if its peak exceeds 2,3,4,5, and 10 × that SD. Qualifying events separated by less than 15 ms are merged. Example plots are aligned to the envelope peak. The SD is calculated from the complete smoothed envelope.
+
+(2) Filtered quadratic-difference detection: I measured how much the original channels differ from their instantaneous group mean by means of sum of quadratic distances (defined as ""Q""). I then filtered resulting Q itself at 100–225 Hz, retaining its signed values. An upward crossing of filtered Q ≥ = 1e-8 starts a verification window. At least four positive local maxima, each reaching the same threshold, must occur within the following 50 ms. Overlapping qualifying windows are merged; touching windows remain separate. Both methods use second-order Butterworth filters applied forward and backward. Upon visual inspection no candidates demonstrated similarity to SWR known from established literature. Visually, area #3 has candidates that are loosly resamble SWRs.
+
+Note: the sampling rate of the provided LFP recordings is only 500 Hz, too close to the Nyquist limit for the band of 100-250 Hz relevant for SWR detection. Sampling rate of 1.25-2kHz is more appropriate for this task.",
+4,q4choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040,Off
+4,q4choice,/\Fld@default ,Off
+4,q4choice,/\Fld@default ,Off
+4,q4choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040
+4,q4field31,0.068811,
+4,q4field32,"[0.0562, 0.0813]",
+4,q4field33,STTC(dimensionless),
+4,q4field34,0.124323,
+4,q4field35,"[0.0848, 0.1637]",
+4,q4field36,STTC (dimensionless),
+4,q4field37,0.075764,
+4,q4field38,"[0.0583, 0.0932]",
+4,q4field39,STTC (dimensionless),
+4,q4field40,"Pairwise spike train interactions at the 100 ms timescale were estimated for each area using spike data and Spike Time Tiling Coefficient (STTC) with dt = 100ms.
+
+Similarly to previous questions, 95% C.I. is found by resampling whole animals and uses bootstrap to estimate uncertainty around each mean difference. These intervals are unadjusted for multiple comparisons. The statistical analysis uses paired differences, generate bootstap-t distribution, calculate two-sided p-value and applies Holm-correction. Holm correction was applied. p < 0.05 indicate statistical significance.
+
+The resulting comparison: Area 2 > Area 1: * p (Holm) = 0.04; Area 2 vs Area 3: n.s.; Area 1 vs Area 3: n.s.",
+5,q5choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040,Off
+5,q5choice,/\Fld@default ,Off
+5,q5choice,/\Fld@default ,Off
+5,q5choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040
+5,q5field41,0.3438,
+5,q5field42,"[0.271, 0.410]",
+5,q5field43,dimensionless,
+5,q5field44,0.2423,
+5,q5field45,"[0.188, 0.290]",
+5,q5field46,dimensionless,
+5,q5field47,0.3645,
+5,q5field48,"[0.317, 0.409]",
+5,q5field49,dimensionless,
+5,q5field50,"Unidirectied funcitonal connectivity can be addressed in multiple ways. Here, a widely accepted meaure, spectral coherence of LFP signal, was used. The question does not provide any specific frequency band at which unidirectional functional connectivity should be probed. It innevidably leads to ambiguity in resulting estimate as it is, in general, frequency band-depended. The choice of frequency band, in turn, depends on the scientific quesiton to be answered.
+
+Taking a board frequency band 1-80 Hz (excluding 49-51 Hz) results in no significant differences between brain regions. The inspection of the spectral difference as a function of frequency shows that in 1-50 Hz band, and even more in 1-30 Hz band, the connectivity between area 1 and area 2 is preferred.
+
+
+",
+6,q6choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000C,Off
+6,q6choice,/\Fld@default ,Off
+6,q6choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000C
+6,q6choice,/\Fld@default ,Off
+6,q6field51,0.0022,
+6,q6field52,"[0.0020, 0.0025]",
+6,q6field53,dimensionless,
+6,q6field54,0.0187,
+6,q6field55,"[0.0118, 0.0269]",
+6,q6field56,dimensionless,
+6,q6field57,0.0256,
+6,q6field58,"[0.0167, 0.0357]",
+6,q6field59,dimensionless,
+6,q6field60,"The analysis fitted a joint model containing six signals: three LFPs and three spike trains of the brain regions 1, 2, and 3. For each area, LFP channels were combined using median, then averaged into 10-ms bins. Spikes from all recorded neurons in that area were pooled and counted in the same bins. Each recording was divided into complete, nonoverlapping 60-second epochs. Within each epoch, signals were linearly detrended and standardized. A vector autoregressive model used 10 past bins, corresponding to 100 ms of history. ",
+7,q7choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000C,Off
+7,q7choice,/\Fld@default ,Off
+7,q7choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000C
+7,q7choice,/\Fld@default ,Off
+7,q7field61,25.91,
+7,q7field62,"[17.13, 35.98]",
+7,q7field63,%,
+7,q7field64,26.90,
+7,q7field65,"[21.74, 32.23]",
+7,q7field66,%,
+7,q7field67,43.44,
+7,q7field68,"[37.16, 49.98]",
+7,q7field69,%,
+7,q7field70,"The algorithm of search closly follows the implementation in Petersen et al. 2021 (https://doi.org/10.1016/j.neuron.2021.09.002). The method uses ""waveform trough-to-peak duration"" (TTP) and a ""fitted ACG rise time"" features for classification. TTP was calculated by upsampling waveforms from 30 to 120 kHz and calculated as the interval from the negative trough to the following positive peak. The fitted ACG rise time is the result of a fit of autocorrelogram for spikes (0.5 ms time bin, +- 50 ms range).  The following cutoffs were applied: TTP <  0.45 ms for narrow interneurons (fast-spiking interneuron candidate). TTP > 0.45 for all other neurons, including wide interneurons with ""fitted ACG rise time"" > 6 ms and pyramidal neurons and other cells with ""fitted ACG rise time"" < 6 ms. Narrow interneurons were used as a proxy of fast-spiking interneurons. C.I.s were calulated by bootstraping the data for the whole mice 20000 times. p-values were calculated via sign-flip test with Holm correction. Classifier uncertainty was not taken into consideration for C.I. calculation and statistics.",
+8,q8choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000C,Off
+8,q8choice,/\Fld@default ,Off
+8,q8choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000C
+8,q8choice,/\Fld@default ,Off
+8,q8field71,0.00065,
+8,q8field72,"0.00020, 0.00134",
+8,q8field73,PPC (dimensionless),
+8,q8field74,0.00250,
+8,q8field75,"0.00158, 0.00364",
+8,q8field76,PPC (dimensionless),
+8,q8field77,0.03521,
+8,q8field78,"0.02114, 0.05328",
+8,q8field79,PPC (dimensionless),
+8,q8field80,"Recordings number 2 and 12 are excluded due to missmatch of spikes and LFP. 2 seconds at each recording edge were excluded.
+ 
+The analysis is based on the framework described in Vinck et al. 2012:(https://doi.org/10.1007/s10827-011-0374-4) by calculating a point-field phase synchronization measure, Pairwise Phase Consistency (PPC).
+
+For each brain area a median LFP was calculated and 4-10 Hz bandpass filter was applied, and Hilbert phase Phy was determined together with pairwise phase consistency, PPC = (| sum{exp( i x Phy)}|^2 - N)/(N(N-1)), where N is the number of retained spikes.
+
+Bootstrap with Holm correction is used for statistics. 
+
+
+
+
+
+",
+9,q9choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000A,\376\377\000O\000p\000t\000i\000o\000n\000\040\000A
+9,q9choice,/\Fld@default ,Off
+9,q9choice,/\Fld@default ,Off
+9,q9choice,/\Fld@default ,Off
+9,q9field81,−0.877,
+9,q9field82,"[−0.989, −0.757]",
+9,q9field83,beta (dimensionless),
+9,q9field84,−1.583,
+9,q9field85,"[−1.711, −1.449]",
+9,q9field86,beta (dimensionless),
+9,q9field87,−1.363,
+9,q9field88,"[−1.445, −1.286]",
+9,q9field89,beta (dimensionless),
+9,q9field90,The analysis is based on Gao et al. 2017 (10.1016/j.neuroimage.2017.06.078). Raw LFP for each channel was fitted with power-low function in log-log scale. The range 30-50 Hz was chosen to avoid contribution of oscillations at lower frequencies and spikes at higher frequencies. Beta was used as a proxy for E/I balance (higher beta is a → greater relative excitation). Betas for each animal and brain region were avaraged. Holm correction was applied to the paired bootstrap-t p-values. Ten nonconverged channel fits were excluded. ,
+10,q10choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000C,Off
+10,q10choice,/\Fld@default ,Off
+10,q10choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000C
+10,q10choice,/\Fld@default ,Off
+10,q10field91,72.0,
+10,q10field92,"[54.6, 99.3] ",
+10,q10field93,ms,
+10,q10field94,n.a.,
+10,q10field95,n.a.,
+10,q10field96,ms,
+10,q10field97,33.8,
+10,q10field98,"[26.8, 45.4]",
+10,q10field99,ms,
+10,q10field100,"All animals are included into the analysis. The time scale is calculated as a exponential fit of Pearson correlation function calculated for binned spike data with different bins sizes from 25 up to 400 ms with 25 ms increament.
+ Statistical significants is established with paired permutation test and Holm correction.
+",
+11,q11choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040,Off
+11,q11choice,/\Fld@default ,Off
+11,q11choice,/\Fld@default ,Off
+11,q11choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040
+11,q11field101,82.23,
+11,q11field102,"[78.12, 86.24]",
+11,q11field103,"%, accuracy",
+11,q11field104,79.42,
+11,q11field105,"[74.27, 84.48]",
+11,q11field106,"%, accuracy",
+11,q11field107,84.42,
+11,q11field108,"[81.12, 87.46]",
+11,q11field109,"%, accuracy",
+11,q11field110,"The invalid trial labling (such as overlapping trials) was excluded. Logistic regression (scikit-learn; parameters C=0.1, class_weight=""balanced"", solver=""liblinear"") was trained on a subset of trials to predict outcome of a variable A. Each trial phase was devided into 4 bins. Each neuron fiting rate in each bin was variance stabiled by calculateing square root. Balanced accuracy was determined by applicaiton of the fitted logistic regression on the test data. C.I.s are 95 % percentile intervals from 10,000 paired whole-mouse bootstrap samples.
+
+Note: an estimated information content about the variable A critically depend on the decoder that was chosen (!)",
+12,q12choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040,Off
+12,q12choice,/\Fld@default ,Off
+12,q12choice,/\Fld@default ,Off
+12,q12choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040
+12,q12field111,50.8,
+12,q12field112,"[49.4, 52.3]",
+12,q12field113,"%, accuracy",
+12,q12field114,74.8,
+12,q12field115,"[71.3, 78.4]",
+12,q12field116,"%, accuracy",
+12,q12field117,72.3,
+12,q12field118,"[69.0, 75.6]",
+12,q12field119,"%, accuracy",
+12,q12field120,"C=1 were excluded due to insufficent presence of this label, so only C=0 versus C=2 were used. Each trial was devided into ""trial start -> stim start"", ""stim start - outcome"" and ""outcome - trial end"". Each segment was splitted into four bins and squere-root firing rates were calculated. Class-balanced logistic regression was fitted separately within each recording using five chronological blocks. Standardization used training data only; one neighboring trial on each side of each test block was omitted from training. Three inner folds selected the preferred segment without using test labels. Balanced accuracy was 50.8% before stimulus, 74.8% during stimulus-to-outcome, and 72.3% after outcome. Two-sided paired sign-flip test to compare decoding accuracy between trial segments. Stimulus-to-outcome had the highest mean, but its advantage over outcome-to-end was not statistically established.
+
+Note: change of the decoder may lead to different results and altimately establish a winner (!)",
+13,q13choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000A,\376\377\000O\000p\000t\000i\000o\000n\000\040\000A
+13,q13choice,/\Fld@default ,Off
+13,q13choice,/\Fld@default ,Off
+13,q13choice,/\Fld@default ,Off
+13,q13field121,3.681,
+13,q13field122,"[3.455, 3.893]",
+13,q13field123,PR (dimensionless),
+13,q13field124,2.878,
+13,q13field125,"[2.717, 3.027]",
+13,q13field126,PR (dimensionless),
+13,q13field127,3.178,
+13,q13field128,"[2.970, 3.366]",
+13,q13field129,PR (dimensionless),
+13,q13field130,"154 of 10,373 trials were excluded from the analysis (6 for invalid event order, 6 for nonfinite event timestamps, 92 for at least one task phase exceeded 30 seconds, and 50 for stimulus-to-outcome interval was shorter than 100 ms). Spike data was counted in 20 ms time bins. Neurons were matched actorss areas with 5 neurons is the largest population size supported by all recordings. For each mouse and area, five neurons were randomly selected, without replacement within each selection. This procedure repeated 100 times. Trail wegthed covariance was calculated and converted in dimentionality using participation ratio (PR).",
+14,q14choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040,Off
+14,q14choice,/\Fld@default ,Off
+14,q14choice,/\Fld@default ,Off
+14,q14choice,/\Fld@default ,\376\377\000O\000p\000t\000i\000o\000n\000\040\000D\000\040
+14,q14field131,0.210,
+14,q14field132,"[0.181, 0.238]",
+14,q14field133,Q (dimensionless),
+14,q14field134,0.193,
+14,q14field135,"[0.138, 0.250]",
+14,q14field136,Q (dimensionless),
+14,q14field137,0.221,
+14,q14field138,"[0.171, 0.272]",
+14,q14field139,Q (dimensionless),
+14,q14field140,".To answer this question STTC measure (with time scales tau = 5, 10, 20, 50, 100 ms ) was calculated on spike data for each pair of neurons, brain area and animal. The resulting 2D matrices represent a graph. We define modularity as clusters of nodes of the graph (neurons) with positive association. For the seach clusters (communities) a function from ""louvain_communities"" from ""networkx"" was used that realize Louvain Community Detection algorithm and then the modularity Q of a network partition was calculated. The results for 5 ms, all-neurons and only positive weigths were reported. No differences in modularity across brain regions was found.",
+15,q15choice,/\376\377\000O\000p\000t\000i\000o\000n\000\040\000A,\376\377\000O\000p\000t\000i\000o\000n\000\040\000A
+15,q15choice,/\Fld@default ,Off
+15,q15choice,/\Fld@default ,Off
+15,q15choice,/\Fld@default ,Off
+15,q15field141,1.4484,
+15,q15field142,"[1.3607, 1.5182]",
+15,q15field143,nats,
+15,q15field144,1.2179,
+15,q15field145,"[1.1424, 1.2761]",
+15,q15field146,nats,
+15,q15field147,1.3302,
+15,q15field148,"[1.2573, 1.3853]",
+15,q15field149,nats,
+15,q15field150,"No mice were excluded. The trial durtion cutoff is set to 30 seconds. 111 of 10,373 trials were excluded predominantly based on the exclusion chriterium. It was found that LFP signals in region 1 exhibit higher complexity, as quantified by multiscale entropy curve (MSE) and, complementary, with LZ78 algorithm. For MSE: four entropy values at averaging widths 2,4,6, and 10 ms were calculated. Normalized AUC of MSE was calculated for each channel and avarage channels, trials, brain regions and animal. 
+
+
+
+
+
+
+",
+16,a1,/Off,Off
+16,a2,/Off,Off
+16,a3,/Off,Off
+16,a4,/Off,Off
+16,a5,/Off,Off
+16,a6,/Off,Off
+16,a7,/Off,Off
+16,a8,/Off,Off
+16,a9,/Off,Off
+16,a10,/Yes,Yes
+16,b1,/Off,Off
+16,b2,/Off,Off
+16,b3,/Off,Off
+16,b4,/Off,Off
+16,b5,/Off,Off
+16,b6,/Off,Off
+16,b7,/Off,Off
+16,b8,/Off,Off
+16,b9,/Off,Off
+16,b10,/Yes,Yes
+16,c1,/Off,Off
+16,c2,/Off,Off
+16,c3,/Off,Off
+16,c4,/Yes,Yes
+16,c5,/Off,Off
+16,c6,/Off,Off
+16,c7,/Off,Off
+16,c8,/Off,Off
+16,c9,/Off,Off
+16,c10,/Off,Off
+16,d1,/Off,Off
+16,d2,/Off,Off
+16,d3,/Off,Off
+16,d4,/Off,Off
+16,d5,/Off,Off
+16,d6,/Off,Off
+16,d7,/Off,Off
+16,d8,/Off,Off
+16,d9,/Off,Off
+16,d10,/Yes,Yes
+16,e1,/Off,Off
+16,e2,/Off,Off
+16,e3,/Off,Off
+16,e4,/Off,Off
+16,e5,/Off,Off
+16,e6,/Yes,Yes
+16,e7,/Off,Off
+16,e8,/Off,Off
+16,e9,/Off,Off
+16,e10,/Off,Off
+16,f1,/Off,Off
+16,f2,/Off,Off
+16,f3,/Off,Off
+16,f4,/Off,Off
+16,f5,/Off,Off
+16,f6,/Off,Off
+16,f7,/Yes,Yes
+16,f8,/Off,Off
+16,f9,/Off,Off
+16,f10,/Off,Off
+16,g1,/Off,Off
+16,g2,/Off,Off
+16,g3,/Off,Off
+16,g4,/Off,Off
+16,g5,/Yes,Yes
+16,g6,/Off,Off
+16,g7,/Off,Off
+16,g8,/Off,Off
+16,g9,/Off,Off
+16,g10,/Off,Off
+16,h1,/Off,Off
+16,h2,/Off,Off
+16,h3,/Off,Off
+16,h4,/Yes,Yes
+16,h5,/Off,Off
+16,h6,/Off,Off
+16,h7,/Yes,Yes
+16,h8,/Off,Off
+16,h9,/Off,Off
+16,h10,/Off,Off
+16,i1,/Off,Off
+16,i2,/Off,Off
+16,i3,/Off,Off
+16,i4,/Off,Off
+16,i5,/Off,Off
+16,i6,/Yes,Yes
+16,i7,/Off,Off
+16,i8,/Off,Off
+16,i9,/Off,Off
+16,i10,/Off,Off
+16,j1,/Off,Off
+16,j2,/Off,Off
+16,j3,/Off,Off
+16,j4,/Off,Off
+16,j5,/Off,Off
+16,j6,/Off,Off
+16,j7,/Yes,Yes
+16,j8,/Off,Off
+16,j9,/Off,Off
+16,j10,/Off,Off
+16,k1,/Off,Off
+16,k2,/Yes,Yes
+16,k3,/Off,Off
+16,k4,/Off,Off
+16,k5,/Off,Off
+16,k6,/Off,Off
+16,k7,/Off,Off
+16,k8,/Off,Off
+16,k9,/Off,Off
+16,k10,/Off,Off
+16,l1,/Off,Off
+16,l2,/Yes,Yes
+16,l3,/Off,Off
+16,l4,/Off,Off
+16,l5,/Off,Off
+16,l6,/Off,Off
+16,l7,/Off,Off
+16,l8,/Off,Off
+16,l9,/Off,Off
+16,l10,/Off,Off
+16,m1,/Off,Off
+16,m2,/Off,Off
+16,m3,/Off,Off
+16,m4,/Off,Off
+16,m5,/Yes,Yes
+16,m6,/Off,Off
+16,m7,/Off,Off
+16,m8,/Off,Off
+16,m9,/Off,Off
+16,m10,/Off,Off
+16,n1,/Off,Off
+16,n2,/Off,Off
+16,n3,/Off,Off
+16,n4,/Off,Off
+16,n5,/Yes,Yes
+16,n6,/Off,Off
+16,n7,/Off,Off
+16,n8,/Off,Off
+16,n9,/Off,Off
+16,n10,/Off,Off
+16,o1,/Off,Off
+16,o2,/Off,Off
+16,o3,/Off,Off
+16,o4,/Off,Off
+16,o5,/Off,Off
+16,o6,/Yes,Yes
+16,o7,/Off,Off
+16,o8,/Off,Off
+16,o9,/Off,Off
+16,o10,/Off,Off
+17,a11,/Off,Off
+17,a12,/Off,Off
+17,a13,/Off,Off
+17,a14,/Off,Off
+17,a15,/Off,Off
+17,a16,/Off,Off
+17,a17,/Off,Off
+17,a18,/Off,Off
+17,a19,/Off,Off
+17,a20,/Yes,Yes
+17,b11,/Off,Off
+17,b12,/Off,Off
+17,b13,/Off,Off
+17,b14,/Off,Off
+17,b15,/Off,Off
+17,b16,/Off,Off
+17,b17,/Off,Off
+17,b18,/Off,Off
+17,b19,/Off,Off
+17,b20,/Yes,Yes
+17,c11,/Off,Off
+17,c12,/Off,Off
+17,c13,/Off,Off
+17,c14,/Off,Off
+17,c15,/Off,Off
+17,c16,/Yes,Yes
+17,c17,/Off,Off
+17,c18,/Off,Off
+17,c19,/Off,Off
+17,c20,/Off,Off
+17,d11,/Off,Off
+17,d12,/Off,Off
+17,d13,/Off,Off
+17,d14,/Off,Off
+17,d15,/Off,Off
+17,d16,/Off,Off
+17,d17,/Off,Off
+17,d18,/Off,Off
+17,d19,/Off,Off
+17,d20,/Yes,Yes
+17,e11,/Off,Off
+17,e12,/Off,Off
+17,e13,/Off,Off
+17,e14,/Off,Off
+17,e15,/Off,Off
+17,e16,/Off,Off
+17,e17,/Off,Off
+17,e18,/Yes,Yes
+17,e19,/Off,Off
+17,e20,/Off,Off
+17,f11,/Off,Off
+17,f12,/Off,Off
+17,f13,/Yes,Yes
+17,f14,/Off,Off
+17,f15,/Off,Off
+17,f16,/Off,Off
+17,f17,/Off,Off
+17,f18,/Off,Off
+17,f19,/Off,Off
+17,f20,/Off,Off
+17,g11,/Off,Off
+17,g12,/Off,Off
+17,g13,/Yes,Yes
+17,g14,/Off,Off
+17,g15,/Off,Off
+17,g16,/Off,Off
+17,g17,/Off,Off
+17,g18,/Off,Off
+17,g19,/Off,Off
+17,g20,/Off,Off
+17,h11,/Off,Off
+17,h12,/Off,Off
+17,h13,/Off,Off
+17,h14,/Yes,Yes
+17,h15,/Off,Off
+17,h16,/Off,Off
+17,h17,/Off,Off
+17,h18,/Off,Off
+17,h19,/Off,Off
+17,h20,/Off,Off
+17,i11,/Off,Off
+17,i12,/Off,Off
+17,i13,/Off,Off
+17,i14,/Off,Off
+17,i15,/Off,Off
+17,i16,/Yes,Yes
+17,i17,/Off,Off
+17,i18,/Off,Off
+17,i19,/Off,Off
+17,i20,/Off,Off
+17,j11,/Off,Off
+17,j12,/Off,Off
+17,j13,/Off,Off
+17,j14,/Off,Off
+17,j15,/Off,Off
+17,j16,/Off,Off
+17,j17,/Off,Off
+17,j18,/Yes,Yes
+17,j19,/Off,Off
+17,j20,/Off,Off
+17,k11,/Off,Off
+17,k12,/Off,Off
+17,k13,/Off,Off
+17,k14,/Off,Off
+17,k15,/Yes,Yes
+17,k16,/Off,Off
+17,k17,/Off,Off
+17,k18,/Off,Off
+17,k19,/Off,Off
+17,k20,/Off,Off
+17,l11,/Off,Off
+17,l12,/Off,Off
+17,l13,/Off,Off
+17,l14,/Off,Off
+17,l15,/Yes,Yes
+17,l16,/Off,Off
+17,l17,/Off,Off
+17,l18,/Off,Off
+17,l19,/Off,Off
+17,l20,/Off,Off
+17,m11,/Off,Off
+17,m12,/Off,Off
+17,m13,/Off,Off
+17,m14,/Off,Off
+17,m15,/Off,Off
+17,m16,/Yes,Yes
+17,m17,/Off,Off
+17,m18,/Off,Off
+17,m19,/Off,Off
+17,m20,/Off,Off
+17,n11,/Off,Off
+17,n12,/Yes,Yes
+17,n13,/Off,Off
+17,n14,/Off,Off
+17,n15,/Off,Off
+17,n16,/Off,Off
+17,n17,/Off,Off
+17,n18,/Off,Off
+17,n19,/Off,Off
+17,n20,/Off,Off
+17,o11,/Off,Off
+17,o12,/Off,Off
+17,o13,/Off,Off
+17,o14,/Off,Off
+17,o15,/Off,Off
+17,o16,/Off,Off
+17,o17,/Yes,Yes
+17,o18,/Yes,Yes
+17,o19,/Off,Off
+17,o20,/Off,Off
+18,a21,/Off,Off
+18,a22,/Off,Off
+18,a23,/Off,Off
+18,a24,/Off,Off
+18,a25,/Off,Off
+18,a26,/Off,Off
+18,a27,/Off,Off
+18,a28,/Yes,Yes
+18,a29,/Off,Off
+18,a30,/Off,Off
+18,b21,/Off,Off
+18,b22,/Off,Off
+18,b23,/Off,Off
+18,b24,/Off,Off
+18,b25,/Off,Off
+18,b26,/Off,Off
+18,b27,/Off,Off
+18,b28,/Yes,Yes
+18,b29,/Off,Off
+18,b30,/Off,Off
+18,c21,/Off,Off
+18,c22,/Yes,Yes
+18,c23,/Off,Off
+18,c24,/Off,Off
+18,c25,/Off,Off
+18,c26,/Off,Off
+18,c27,/Off,Off
+18,c28,/Off,Off
+18,c29,/Off,Off
+18,c30,/Off,Off
+18,d21,/Off,Off
+18,d22,/Off,Off
+18,d23,/Off,Off
+18,d24,/Off,Off
+18,d25,/Off,Off
+18,d26,/Off,Off
+18,d27,/Off,Off
+18,d28,/Yes,Yes
+18,d29,/Off,Off
+18,d30,/Off,Off
+18,e21,/Off,Off
+18,e22,/Off,Off
+18,e23,/Yes,Yes
+18,e24,/Off,Off
+18,e25,/Off,Off
+18,e26,/Off,Off
+18,e27,/Off,Off
+18,e28,/Off,Off
+18,e29,/Off,Off
+18,e30,/Off,Off
+18,f21,/Off,Off
+18,f22,/Off,Off
+18,f23,/Yes,Yes
+18,f24,/Off,Off
+18,f25,/Off,Off
+18,f26,/Off,Off
+18,f27,/Off,Off
+18,f28,/Off,Off
+18,f29,/Off,Off
+18,f30,/Off,Off
+18,g21,/Off,Off
+18,g22,/Off,Off
+18,g23,/Off,Off
+18,g24,/Off,Off
+18,g25,/Off,Off
+18,g26,/Yes,Yes
+18,g27,/Off,Off
+18,g28,/Off,Off
+18,g29,/Off,Off
+18,g30,/Off,Off
+18,h21,/Off,Off
+18,h22,/Off,Off
+18,h23,/Off,Off
+18,h24,/Yes,Yes
+18,h25,/Off,Off
+18,h26,/Off,Off
+18,h27,/Off,Off
+18,h28,/Off,Off
+18,h29,/Off,Off
+18,h30,/Off,Off
+18,i21,/Off,Off
+18,i22,/Yes,Yes
+18,i23,/Off,Off
+18,i24,/Off,Off
+18,i25,/Off,Off
+18,i26,/Off,Off
+18,i27,/Off,Off
+18,i28,/Off,Off
+18,i29,/Off,Off
+18,i30,/Off,Off
+18,j21,/Off,Off
+18,j22,/Off,Off
+18,j23,/Off,Off
+18,j24,/Off,Off
+18,j25,/Off,Off
+18,j26,/Yes,Yes
+18,j27,/Off,Off
+18,j28,/Off,Off
+18,j29,/Off,Off
+18,j30,/Off,Off
+18,k21,/Yes,Yes
+18,k22,/Off,Off
+18,k23,/Off,Off
+18,k24,/Off,Off
+18,k25,/Off,Off
+18,k26,/Off,Off
+18,k27,/Off,Off
+18,k28,/Off,Off
+18,k29,/Off,Off
+18,k30,/Off,Off
+18,l21,/Off,Off
+18,l22,/Yes,Yes
+18,l23,/Off,Off
+18,l24,/Off,Off
+18,l25,/Off,Off
+18,l26,/Off,Off
+18,l27,/Off,Off
+18,l28,/Off,Off
+18,l29,/Off,Off
+18,l30,/Off,Off
+18,m21,/Off,Off
+18,m22,/Off,Off
+18,m23,/Off,Off
+18,m24,/Off,Off
+18,m25,/Off,Off
+18,m26,/Off,Off
+18,m27,/Off,Off
+18,m28,/Off,Off
+18,m29,/Yes,Yes
+18,m30,/Off,Off
+18,n21,/Off,Off
+18,n22,/Yes,Yes
+18,n23,/Off,Off
+18,n24,/Off,Off
+18,n25,/Off,Off
+18,n26,/Off,Off
+18,n27,/Off,Off
+18,n28,/Off,Off
+18,n29,/Off,Off
+18,n30,/Off,Off
+18,o21,/Off,Off
+18,o22,/Off,Off
+18,o23,/Off,Off
+18,o24,/Off,Off
+18,o25,/Off,Off
+18,o26,/Yes,Yes
+18,o27,/Off,Off
+18,o28,/Off,Off
+18,o29,/Off,Off
+18,o30,/Off,Off

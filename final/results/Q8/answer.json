@@ -1,0 +1,12 @@
+{
+  "question": 8,
+  "questionnaire_choice": 3,
+  "computed_choice": 3,
+  "choice_matches": true,
+  "numeric_fields_matching": 8,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 3.0. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "The PDF says bootstrap with Holm correction; the source implementation actually uses exact paired sign-flip p values and bootstrap CIs. Timing exclusions are recomputed from current arrays, not hard-coded to mice 2/12.",
+  "n_mice": 16,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

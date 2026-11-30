@@ -1,0 +1,9 @@
+decision,recommended_choice,reason
+Questionnaire answers,Use the current-input inference option for every scientific question.,A unique winner requires corrected support against both alternatives and any required diagnostic qualification.
+Q6 directionality,Option 4: not enough evidence for a unique answer.,Retain 3->1 as the descriptive leader; insufficient qualified VAR coverage prevents a validated directionality claim.
+Q10 timescale,Option 4: not enough evidence for a unique answer.,Retain Area 3 as shortest among estimable areas; Area 2 is unavailable.
+Input version,Current raw files are primary; historical cohorts are separate sensitivities.,The mouse-12 LFP files differ from older Q5/Q6/Q15 inputs; never replace current measurements to force agreement.
+Notebook implementation,"Linear code and loops, with ordinary library calls and no custom definitions.",Interpret the requested step-by-step format consistently across all notebooks.
+Clock and independent unit,"Retain the documented 500-Hz LFP clock, zero origin and recording-as-mouse convention.",These follow the supplied analysis assumptions; bounds and exact duplicate inputs are audited separately.
+Unavailable estimates,Keep n.a. and missing estimates unavailable.,Missing physiological validation or a failed fit cannot be interpreted as zero.
+Subjective ratings,Preserve the existing questionnaire ratings on pages 16-18.,"Participant difficulty, confidence and expected consensus are not inferable from neural measurements."

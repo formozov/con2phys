@@ -1,0 +1,12 @@
+{
+  "question": 10,
+  "questionnaire_choice": 3,
+  "computed_choice": 4,
+  "choice_matches": false,
+  "numeric_fields_matching": 9,
+  "numeric_fields_total": 9,
+  "answer": "Area 3 has the shortest reliable point estimate; a uniquely shortest area across all three is not established because Area 2 lacks a reliable decay.",
+  "method_audit": "The PDF selects Area 3 while reporting n.a. for Area 2. Area 3 is shortest among the estimable areas; no unique winner across all three is established. The method text confuses bin widths with lags: the original estimator uses fixed 25-ms bins and 25\u2013400-ms lags. Explicit profile refinement replaces function callbacks without changing the estimator.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

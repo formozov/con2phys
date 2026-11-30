@@ -1,0 +1,2 @@
+# Preserve the original PDF form values, including their trailing spaces.
+results/input_audit/pdf_form_fields.csv whitespace=-blank-at-eol

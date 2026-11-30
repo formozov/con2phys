@@ -1,0 +1,16 @@
+question,check,max_abs_difference,tolerance,passed
+1,Full-precision neuron-rate reconstruction,8.881784197001252e-16,1e-12,True
+2,NeuroDSP integrated power and numeric-order BCa CIs,3.970466940254533e-23,1e-18,True
+3,Both ripple candidate detectors on unchanged historical inputs,0.0,0.0,True
+4,STTC means and BCa CIs,9.71445146547012e-17,1e-12,True
+5,Historical 16-mouse broadband coherence,1.1102230246251565e-16,1e-10,True
+6,Historical 15-mouse six-signal spikes-to-LFP GC,1.0061396160665481e-16,1e-10,True
+7,Petersen narrow-waveform percentages,1.4210854715202004e-14,1e-10,True
+8,PPC phase interpolation and whole-mouse inference,0.0,1e-12,True
+9,Robust signed beta and independent-seed CIs,2.220446049250313e-16,1e-10,True
+10,Classical callback-free profile fit,3.3481146743952195e-06,0.001,True
+11,Nested held-out A decoding,2.842170943040401e-14,1e-10,True
+12,C decoding in three full phases,1.4210854715202004e-14,1e-10,True
+13,Equal-trial-weighted 5-neuron PR,0.0,1e-10,True
+14,5-ms positive-weight all-neuron modularity,0.0,1e-10,True
+15,Historical 16-mouse MSE AUC,0.0,1e-10,True

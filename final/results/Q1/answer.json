@@ -1,0 +1,12 @@
+{
+  "question": 1,
+  "questionnaire_choice": 2,
+  "computed_choice": 2,
+  "choice_matches": true,
+  "numeric_fields_matching": 8,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 2.0. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "Matches the questionnaire estimator. The compiled spike table is the original Q1 input; current raw spike files are audited separately in 00_Verification.ipynb.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

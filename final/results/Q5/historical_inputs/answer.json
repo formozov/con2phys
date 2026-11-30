@@ -1,0 +1,13 @@
+{
+  "question": 5,
+  "questionnaire_choice": 4,
+  "computed_choice": 4,
+  "choice_matches": true,
+  "questionnaire_convention_choice": 4,
+  "numeric_fields_matching": 9,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 2-3. A unique leader is not established by both Holm-adjusted contrasts.",
+  "method_audit": "Explicit historical-input sensitivity; not the current-input primary result. ",
+  "n_mice": 16,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

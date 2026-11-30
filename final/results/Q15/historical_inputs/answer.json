@@ -1,0 +1,13 @@
+{
+  "question": 15,
+  "questionnaire_choice": 1,
+  "computed_choice": 1,
+  "choice_matches": true,
+  "questionnaire_convention_choice": 1,
+  "numeric_fields_matching": 9,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 1.0. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "Historical 16-mouse cohort, explicitly excluding mice 11/12 as in the original analysis. The PDF method text omits those exclusions, filtering, and channel medians.",
+  "n_mice": 16,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

@@ -1,0 +1,12 @@
+{
+  "question": 3,
+  "questionnaire_choice": 4,
+  "computed_choice": 4,
+  "choice_matches": true,
+  "numeric_fields_matching": 9,
+  "numeric_fields_total": 9,
+  "answer": "Not enough evidence to assign confirmed physiological SWR density; detector candidates are reported separately.",
+  "method_audit": "The n.a. fields are preserved as unavailable physiological estimates, not converted into zero SWRs. Candidate counts cannot verify the author's visual assessment. Exclusions 2,14,15 follow the PDF; the nominal upper band is 225 Hz, below the 250-Hz Nyquist limit.",
+  "n_mice": 15,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

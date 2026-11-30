@@ -1,0 +1,12 @@
+{
+  "question": 11,
+  "questionnaire_choice": 4,
+  "computed_choice": 4,
+  "choice_matches": true,
+  "numeric_fields_matching": 9,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 3.0. A unique leader is not established by both Holm-adjusted contrasts.",
+  "method_audit": "The reported accuracy is balanced accuracy. A maximum mean does not establish a uniquely best area/phase. Temporal selection uses only training data; uncertainty is over mice, conditional on the fitted decoding procedure.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

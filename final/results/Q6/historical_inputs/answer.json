@@ -1,0 +1,13 @@
+{
+  "question": 6,
+  "questionnaire_choice": 3,
+  "computed_choice": 3,
+  "choice_matches": true,
+  "questionnaire_convention_choice": 3,
+  "numeric_fields_matching": 5,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 3->1. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "Explicit historical-input sensitivity; not the current-input primary result. ",
+  "n_mice": 15,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

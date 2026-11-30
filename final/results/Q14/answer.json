@@ -1,0 +1,12 @@
+{
+  "question": 14,
+  "questionnaire_choice": 4,
+  "computed_choice": 4,
+  "choice_matches": true,
+  "numeric_fields_matching": 9,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 2.0. A unique leader is not established by both Holm-adjusted contrasts.",
+  "method_audit": "The PDF's numeric table is the 5-ms all-neuron positive-weight condition. Its broader wording 'no differences' is stronger than the original result: the saved 100-ms comparison Area 1 < Area 3 passed the 15-test Holm correction. A timescale-independent lowest area was not established.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

@@ -1,0 +1,13 @@
+{
+  "question": 15,
+  "questionnaire_choice": 1,
+  "computed_choice": 1,
+  "choice_matches": true,
+  "questionnaire_convention_choice": 1,
+  "numeric_fields_matching": 0,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 1.0. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "The PDF's 'no mice excluded' claim conflicts with its quoted 16-mouse result, which excluded both historical duplicate-LFP mice 11/12. It also omits 1\u201390-Hz/notch preprocessing and says channels were averaged, whereas the original implementation used channel medians. Current and historical cohorts are shown separately; raw samples are never replaced or rescaled.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

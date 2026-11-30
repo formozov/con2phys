@@ -1,0 +1,12 @@
+{
+  "question": 13,
+  "questionnaire_choice": 1,
+  "computed_choice": 1,
+  "choice_matches": true,
+  "numeric_fields_matching": 9,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 1.0. Both Holm-adjusted contrasts support this leader.",
+  "method_audit": "Recomputes the questionnaire's primary five-neuron, equal-trial-weighted PR analysis. Larger-population analyses answer a different population-size question and are not substituted for the printed five-neuron values.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

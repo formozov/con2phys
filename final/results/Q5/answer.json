@@ -1,0 +1,13 @@
+{
+  "question": 5,
+  "questionnaire_choice": 4,
+  "computed_choice": 4,
+  "choice_matches": true,
+  "questionnaire_convention_choice": 4,
+  "numeric_fields_matching": 0,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 2-3. A unique leader is not established by both Holm-adjusted contrasts.",
+  "method_audit": "The PDF quotes a 16-mouse analysis excluding the former exact LFP duplicate pair 11/12. The current dataset is checked anew; a changed mouse-12 LFP can alter both the cohort and the confidence intervals. The PDF's claim that no broadband differences are significant must be checked against all three contrasts, separately from whether a unique strongest pair is supported.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

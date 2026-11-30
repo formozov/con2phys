@@ -1,0 +1,7 @@
+_execution/
+_previous_notebooks/
+results/Q*/channel_trial_complexity.csv
+results/Q*/segment_quality.csv
+results/Q*/held_out_predictions.csv
+results/Q*/repeat_decoding_scores.csv
+results/Q*/epoch_scores.csv

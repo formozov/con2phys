@@ -1,0 +1,13 @@
+{
+  "question": 4,
+  "questionnaire_choice": 4,
+  "computed_choice": 4,
+  "choice_matches": true,
+  "questionnaire_convention_choice": 4,
+  "numeric_fields_matching": 3,
+  "numeric_fields_total": 9,
+  "answer": "Descriptive leader: 2.0. A unique leader is not established by both Holm-adjusted contrasts.",
+  "method_audit": "The questionnaire means match the original STTC estimator, but its printed CIs do not match the saved BCa CIs. Its statement Area 2 versus Area 1 p\u22480.04 is tested here; failure to beat Area 3 still prevents a unique strongest-area answer.",
+  "n_mice": 18,
+  "data_root": "C:\\Users\\Admin\\Documents\\Barcelona_Hackathon\\dataset"
+}

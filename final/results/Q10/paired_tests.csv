@@ -1,0 +1,4 @@
+label_a,label_b,difference,ci_low,ci_high,p,reliable,p_holm,reject_holm
+1,2,,,,,False,,False
+1,3,38.18071752379633,14.945577952098153,68.47138605200487,0.0079,True,0.023700000000000002,True
+2,3,,,,,False,,False
